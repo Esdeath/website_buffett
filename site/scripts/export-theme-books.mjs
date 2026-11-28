@@ -7,7 +7,8 @@
  *
  * 7 个主题里：
  *   - 原文主题全编、问答录 已有独立脚本（export:source-book / export:qa-book）
- *   - 选公司、访谈与文章、致股东信、致合伙人信、股东大会 由本脚本产出
+ *   - 选公司 由本脚本产出
+ *   - 访谈与文章、致股东信、致合伙人信、股东大会 由 export-raw-books.mjs 按原文顺序产出
  *
  * 做法：复用全编已排版好的书稿模型（tmp/pdfs/buffett-yuanwen/book.json），
  * 它在导出时已经把每则原文渲染成 HTML 并处理了图片；这里只按主题切片/重排，
@@ -43,36 +44,7 @@ for (const part of sourceModel.parts) {
   }
 }
 
-const CATEGORY_BOOKS = [
-  {
-    slug: 'buffett-interview',
-    category: '访谈与文章',
-    title: '巴菲特访谈与文章',
-    subtitle: '历年访谈、演讲与公开文章，按主题编排',
-    note: '本书收录站内「访谈与文章」类的全部原文，按主题重新编排。正文保持站内原稿，标题、导读与出处为编排信息。',
-  },
-  {
-    slug: 'buffett-shareholder-letters',
-    category: '致股东信',
-    title: '巴菲特致股东信',
-    subtitle: '伯克希尔历年致股东信，按主题编排',
-    note: '本书收录站内全部伯克希尔致股东信，按主题重新编排。正文保持站内原稿，标题、导读与出处为编排信息。',
-  },
-  {
-    slug: 'buffett-partnership-letters',
-    category: '致合伙人信',
-    title: '巴菲特致合伙人信',
-    subtitle: '合伙基金时期的致合伙人信，按主题编排',
-    note: '本书收录站内全部合伙基金时期的致合伙人信，按主题重新编排。正文保持站内原稿，标题、导读与出处为编排信息。',
-  },
-  {
-    slug: 'buffett-meetings',
-    category: '股东大会',
-    title: '巴菲特股东大会问答',
-    subtitle: '伯克希尔股东大会问答实录，按主题编排',
-    note: '本书收录站内全部股东大会问答实录，按主题重新编排。正文保持站内原稿，标题、导读与出处为编排信息。',
-  },
-];
+const CATEGORY_BOOKS = []; // 原文四本改由 export-raw-books.mjs 按原文件顺序直接成书
 
 const CHINESE_NUMBERS = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十', '二十一', '二十二', '二十三', '二十四', '二十五', '二十六', '二十七', '二十八', '二十九', '三十'];
 
@@ -91,44 +63,6 @@ function statsOf(entries) {
     characterCount: entries.reduce((sum, entry) => sum + String(entry.html ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, '').length, 0),
     coreEntryCount: entries.filter((entry) => entry.readingRole === 'core').length,
     furtherEntryCount: entries.filter((entry) => entry.readingRole !== 'core').length,
-  };
-}
-
-/** 按来源类别切分册：保留原书篇/章/节结构，只留该类别的已排版条目。 */
-function sliceByCategory(model, spec) {
-  const parts = [];
-  for (const part of model.parts) {
-    const chapters = [];
-    for (const chapter of part.chapters) {
-      const sections = chapter.sections
-        .map((section) => ({ ...section, entries: section.entries.filter((entry) => entry.source?.category === spec.category) }))
-        .filter((section) => section.entries.length);
-      if (!sections.length) continue;
-      chapters.push({ ...chapter, sections });
-    }
-    if (!chapters.length) continue;
-    parts.push({ ...part, chapters });
-  }
-  if (!parts.length) throw new Error(`${spec.category}: 没有匹配到任何原文`);
-
-  // 正文篇按顺序重编号；附录保留原标题（附录一/二…），不收进正文序号
-  const bodyParts = parts.filter((part) => part.kind !== 'appendix');
-  renumber(bodyParts, /^第.+?篇/, '篇');
-  for (const part of bodyParts) renumber(part.chapters, /^第.+?章/, '章');
-  const entries = parts.flatMap((part) => part.chapters.flatMap((chapter) => chapter.sections.flatMap((section) => section.entries)));
-
-  return {
-    ...model,
-    title: spec.title,
-    subtitle: spec.subtitle,
-    stats: statsOf(entries),
-    editorialNote: spec.note,
-    methodNotes: [
-      `本书按主题编排，收录站内「${spec.category}」类原文的全部内容；每章先读核心原文，再按年代查考同题的延伸材料。`,
-      '正文保持站内原稿，标题、导读、分类与出处为编排信息；同一段完整问答只收录一次。',
-    ],
-    assets: usedAssets(parts),
-    parts,
   };
 }
 
@@ -200,7 +134,7 @@ function main() {
 
   const jobs = [
     { slug: 'buffett-xuan-gong-si', build: decisionModel },
-    ...CATEGORY_BOOKS.map((spec) => ({ slug: spec.slug, build: () => sliceByCategory(sourceModel, spec) })),
+    
   ];
 
   const results = [];

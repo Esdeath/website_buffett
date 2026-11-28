@@ -27,7 +27,8 @@
     "export:edited-book": "npm run build:edited-book && node scripts/export-edited-book.mjs",
     "deploy:oss": "node scripts/deploy-oss.mjs",
     "deploy:oss:upload": "node scripts/deploy-oss.mjs --upload-only",
-    "book:themes": "tsx scripts/export-theme-books.mjs"
+    "book:themes": "tsx scripts/export-theme-books.mjs",
+    "book:raw": "node scripts/export-raw-books.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
