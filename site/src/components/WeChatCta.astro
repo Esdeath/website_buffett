@@ -30,10 +30,10 @@ const qrSrc = '/brand/zsxq-qr.png';
 
     <div class="wx-panel" id="wx-float-panel" data-wx-panel hidden>
       <div class="wx-panel-head">
-        <strong>加入知识星球，获取更多资料</strong>
+        <strong>价投书房 · 知识星球</strong>
         <button class="wx-close" type="button" data-wx-close aria-label="收起二维码">×</button>
       </div>
-      <a class="wx-qr-link" href="/book/" title="查看价投书房详情">
+      <a class="wx-qr-link" href="/book/?src=float" title="查看价投书房详情" data-entry="float-panel">
         <img
           class="wx-qr"
           src={qrSrc}
@@ -44,14 +44,14 @@ const qrSrc = '/brand/zsxq-qr.png';
         />
       </a>
       <p class="wx-id">{groupName}</p>
-      <p class="wx-hint">微信扫码加入星球</p>
-      <a class="wx-direct" href="https://t.zsxq.com/xtf5L" target="_blank" rel="noopener noreferrer">直接打开知识星球 ↗</a>
+      <p class="wx-hint">网站免费读；书可离线、可检索、永久保存</p>
+      <a class="wx-direct" href="https://t.zsxq.com/xtf5L" data-join-placement="float-direct">直接打开知识星球 ↗</a>
       <button class="wx-hide" type="button" data-wx-hide>本次访问不再提示</button>
     </div>
   </aside>
 ) : (
   <div class="wx-inline">
-    <a class="wx-inline-link" href="/book/" title="查看价投书房详情" aria-label="加入知识星球，查看价投书房详情">
+    <a class="wx-inline-link" href="/book/?src=article" title="查看价投书房详情" aria-label="加入知识星球，查看价投书房详情" data-entry="article-inline">
       <img
         class="wx-qr"
         src={qrSrc}
@@ -61,12 +61,12 @@ const qrSrc = '/brand/zsxq-qr.png';
         loading="lazy"
       />
       <div class="wx-inline-body">
-        <p class="wx-inline-title">加入知识星球，获取更多资料</p>
-        <p class="wx-inline-sub">知识星球：<strong>{groupName}</strong> · 微信扫码加入</p>
+        <p class="wx-inline-title">价投书房：20 本电子书，2 万页原文</p>
+        <p class="wx-inline-sub">网站免费读；书可离线、可检索、永久保存</p>
         <p class="wx-inline-more">¥199/年 · 查看详情 →</p>
       </div>
     </a>
-    <a class="wx-inline-direct" href="https://t.zsxq.com/xtf5L" target="_blank" rel="noopener noreferrer">直接打开知识星球 ↗</a>
+    <a class="wx-inline-direct" href="https://t.zsxq.com/xtf5L" data-join-placement="article-inline-direct">直接打开知识星球 ↗</a>
   </div>
 )}
 

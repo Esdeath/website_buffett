@@ -6,6 +6,7 @@ import Seo from '../components/Seo.astro';
 import ThemePicker from '../components/ThemePicker.astro';
 import FontSizePicker from '../components/FontSizePicker.astro';
 import WeChatCta from '../components/WeChatCta.astro';
+import JoinModal from '../components/JoinModal.astro';
 import type { JsonLd } from '../lib/seo';
 // SEO props 透传给 <Seo>;title 必填,其余可选(详见 Seo.astro)。
 interface Props {
@@ -89,6 +90,7 @@ const isBookPage = Astro.url.pathname.startsWith('/book');
       {hasAside && <aside class="col-right"><slot name="aside" /></aside>}
     </div>
     {!isBookPage && <WeChatCta />}
+    <JoinModal qrSrc="/brand/zsxq-qr.png" />
     <script>
       const body = document.body;
       const toggle = document.getElementById('nav-toggle');

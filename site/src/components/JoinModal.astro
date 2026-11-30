@@ -1,0 +1,375 @@
+---
+// 桌面端扫码弹层：知识星球在浏览器里会先要求扫码登录，直接跳过去看不到商品页。
+// 四站共用同一套交互；二维码路径由 BaseLayout 传入。
+interface Props {
+  qrSrc?: string;
+}
+
+const { qrSrc = '/images/zsxq-qr.png' } = Astro.props;
+const JOIN_URL = 'https://t.zsxq.com/xtf5L';
+---
+
+<div id="join-modal" class="join-modal" hidden data-pagefind-ignore>
+  <div class="join-backdrop" data-join-close></div>
+  <div class="join-dialog" role="dialog" aria-modal="true" aria-labelledby="join-title">
+    <button class="join-close" type="button" data-join-close aria-label="关闭">×</button>
+
+    <p class="join-kicker">价投书房 · 年费会员</p>
+    <h2 id="join-title">微信扫码加入</h2>
+    <p class="join-sub">20 本 · 21,569 页 · EPUB + PDF</p>
+
+    <div class="join-qr">
+      <img data-join-qr data-qr-src={qrSrc} alt="知识星球「滚雪球的小部落」二维码" width="200" height="200" loading="lazy" decoding="async" />
+    </div>
+
+    <ol class="join-steps">
+      <li><b>微信扫一扫</b><span>打开「滚雪球的小部落」</span></li>
+      <li><b>同意登录并支付</b><span>¥199 / 年，到期手动续费</span></li>
+      <li><b>回星球置顶帖</b><span>一次下载 20 本 EPUB + PDF</span></li>
+    </ol>
+
+    <p class="join-note">
+      电脑上请用手机扫码完成加入，不要在这个浏览器里直接登录。
+      加入后用同一微信登录星球网页版，也能下载。
+    </p>
+
+    <div class="join-actions">
+      <a class="join-direct" href={JOIN_URL} target="_blank" rel="noopener" data-join-direct>已在微信里？直接打开 →</a>
+      <button class="join-copy" type="button" data-join-copy>复制加入链接</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    if ((window as any).__joinModalReady === '1') return;
+    (window as any).__joinModalReady = '1';
+
+    const JOIN_URL = 'https://t.zsxq.com/xtf5L';
+    const SRC_KEY = 'dyp:src';
+
+    function getSrc(): string {
+      try {
+        const fromQuery = new URLSearchParams(location.search).get('src');
+        if (fromQuery) {
+          sessionStorage.setItem(SRC_KEY, fromQuery.slice(0, 40));
+          return fromQuery.slice(0, 40);
+        }
+        return sessionStorage.getItem(SRC_KEY) || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function track(event: string, props?: Record<string, string>) {
+      try {
+        const payload = Object.assign(
+          { src: getSrc(), path: location.pathname },
+          props || {}
+        );
+        const w = window as any;
+        w._hmt = w._hmt || [];
+        w._hmt.push([
+          '_trackEvent',
+          'conversion',
+          event,
+          JSON.stringify(payload).slice(0, 240),
+          1
+        ]);
+        if (w.umami && w.umami.track) w.umami.track(event, payload);
+      } catch (e) {
+        /* 统计失败不影响交互 */
+      }
+    }
+
+    function isDesktop() {
+      return window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    }
+
+    function ready(fn: () => void) {
+      if (document.readyState !== 'loading') fn();
+      else document.addEventListener('DOMContentLoaded', fn);
+    }
+
+    ready(function () {
+      const modal = document.getElementById('join-modal');
+      if (!modal) return;
+      const modalEl = modal;
+
+      const closeBtn = modalEl.querySelector<HTMLButtonElement>('[data-join-close]');
+      const copyBtn = modal.querySelector<HTMLButtonElement>('[data-join-copy]');
+      const qrImg = modal.querySelector<HTMLImageElement>('[data-join-qr]');
+      let previousOverflow = '';
+
+      function open(placement: string) {
+        if (qrImg && !qrImg.getAttribute('src')) {
+          qrImg.src = qrImg.dataset.qrSrc || '';
+        }
+        previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        modalEl.hidden = false;
+        track('qr_view', { placement });
+        closeBtn?.focus();
+      }
+
+      function close() {
+        modalEl.hidden = true;
+        document.body.style.overflow = previousOverflow;
+      }
+
+      if (location.pathname === '/book' || location.pathname === '/book/') {
+        track('book_view');
+      }
+
+      // 进入 /book 的站内入口
+      document.querySelectorAll<HTMLAnchorElement>('a[data-entry]').forEach((link) => {
+        link.addEventListener('click', function () {
+          track('entry_click', { placement: link.dataset.entry || 'unknown' });
+        });
+      });
+
+      // 免费试读（辅助观察，不计入购买漏斗）
+      document.querySelectorAll<HTMLAnchorElement>('a[data-trial]').forEach((link) => {
+        link.addEventListener('click', function () {
+          track('trial_click', {
+            placement: 'book-join',
+            format: link.dataset.trial || 'unknown'
+          });
+        });
+      });
+
+      // 右下浮层打开（不计入购买漏斗）
+      document.addEventListener(
+        'click',
+        function (event) {
+          const trigger = (event.target as Element)?.closest?.('[data-wx-trigger]');
+          if (trigger && trigger.getAttribute('aria-expanded') === 'false') {
+            track('float_open', { placement: 'float-trigger' });
+          }
+        },
+        true
+      );
+
+      // 所有知识星球外链：桌面拦截成扫码层，手机直接走
+      document.querySelectorAll<HTMLAnchorElement>('a[href*="t.zsxq.com"]').forEach((link) => {
+        if (link.closest('#join-modal')) return;
+        link.addEventListener('click', function (event) {
+          const placement = link.dataset.joinPlacement || 'unknown';
+          track('join_click', {
+            placement,
+            device: isDesktop() ? 'desktop' : 'mobile'
+          });
+          if (!isDesktop()) return;
+          event.preventDefault();
+          open(placement);
+        });
+      });
+
+      modalEl.querySelectorAll<HTMLElement>('[data-join-close]').forEach((el) => {
+        el.addEventListener('click', close);
+      });
+
+      modalEl.querySelector<HTMLAnchorElement>('[data-join-direct]')?.addEventListener('click', () => {
+        track('outbound_join', { placement: 'modal', via: 'modal' });
+      });
+
+      copyBtn?.addEventListener('click', async function () {
+        try {
+          await navigator.clipboard.writeText(JOIN_URL);
+          copyBtn.textContent = '已复制';
+          window.setTimeout(() => {
+            copyBtn.textContent = '复制加入链接';
+          }, 1800);
+        } catch (e) {
+          /* 剪贴板不可用时保持原样 */
+        }
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !modalEl.hidden) close();
+      });
+    });
+  })();
+</script>
+
+<style>
+  .join-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+  }
+
+  .join-modal[hidden] {
+    display: none;
+  }
+
+  .join-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(22, 28, 24, 0.56);
+    backdrop-filter: blur(4px);
+  }
+
+  .join-dialog {
+    position: relative;
+    width: min(430px, 100%);
+    max-height: calc(100dvh - 40px);
+    overflow: auto;
+    padding: 28px 26px 22px;
+    border: 1px solid var(--line, var(--border, #dddddd));
+    border-radius: 12px;
+    background: var(--paper, var(--panel, var(--bg-elevated, #ffffff)));
+    color: var(--ink, var(--text, var(--fg, #2c2c2c)));
+    box-shadow: 0 24px 64px rgba(20, 24, 20, 0.28);
+    text-align: center;
+  }
+
+  .join-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted, var(--text-muted, #777777));
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .join-kicker {
+    margin: 0 0 6px;
+    color: var(--orange, var(--accent, #b5462a));
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .join-dialog h2 {
+    margin: 0;
+    font-family: var(--serif, Georgia, serif);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .join-sub {
+    margin: 6px 0 18px;
+    color: var(--muted, var(--text-muted, #777777));
+    font-size: 13px;
+  }
+
+  .join-qr {
+    display: inline-flex;
+    padding: 10px;
+    border: 1px solid var(--line, var(--border, #dddddd));
+    border-radius: 10px;
+    background: #ffffff;
+  }
+
+  .join-qr img {
+    display: block;
+    width: 200px;
+    height: 200px;
+  }
+
+  .join-steps {
+    display: grid;
+    gap: 10px;
+    margin: 20px 0 14px;
+    padding: 0;
+    list-style: none;
+    counter-reset: joinstep;
+    text-align: left;
+  }
+
+  .join-steps li {
+    position: relative;
+    padding-left: 32px;
+    counter-increment: joinstep;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+
+  .join-steps li::before {
+    position: absolute;
+    top: 1px;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--orange-soft, var(--accent-soft, rgba(181, 70, 42, 0.08)));
+    color: var(--orange, var(--accent, #b5462a));
+    font-size: 11px;
+    font-weight: 700;
+    content: counter(joinstep);
+  }
+
+  .join-steps b {
+    display: block;
+    font-weight: 700;
+  }
+
+  .join-steps span {
+    display: block;
+    color: var(--muted, var(--text-muted, #777777));
+  }
+
+  .join-note {
+    margin: 0 0 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line, var(--border, #dddddd));
+    color: var(--muted, var(--text-muted, #777777));
+    font-size: 12px;
+    line-height: 1.65;
+    text-align: left;
+  }
+
+  .join-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12.5px;
+  }
+
+  .join-actions a {
+    color: var(--orange, var(--accent, #b5462a));
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px dashed var(--accent-underline, rgba(181, 70, 42, 0.3));
+  }
+
+  .join-copy {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--muted, var(--text-muted, #777777));
+    font: inherit;
+    cursor: pointer;
+    border-bottom: 1px dashed var(--line, var(--border, #dddddd));
+  }
+
+  @media (max-width: 480px) {
+    .join-dialog {
+      padding: 24px 20px 18px;
+    }
+
+    .join-qr img {
+      width: 180px;
+      height: 180px;
+    }
+
+    .join-actions {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
