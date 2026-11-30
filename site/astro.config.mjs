@@ -72,12 +72,14 @@ export default defineConfig({
   site: "https://buffett.ayaseeri.com",
   integrations: [
     sitemap({
-      // OG 图端点(/og/*.png)与搜索查询页不进站点地图;只收录可索引的内容页。
+      // 只收录可索引的内容页：OG 图端点、搜索页、404、Markdown 导出，
+      // 以及《巴菲特如何选择一家公司》的章/节页（页面本身是 noindex，进 sitemap 会发出矛盾信号）。
       filter: (page) =>
         !page.includes("/og/") &&
         !page.endsWith("/search/") &&
         !page.endsWith("/404/") &&
-        !page.endsWith(".md"),
+        !page.endsWith(".md") &&
+        !/^https?:\/\/[^/]+\/books\/buffett-xuan-gong-si\/.+/.test(page),
       // 每个 <url> 注入真实最后修改日期(见 scripts/sitemap-lastmod.mjs)。
       serialize: (item) => {
         const lastmod = lastmodFor(item.url);
