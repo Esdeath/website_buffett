@@ -28,6 +28,14 @@ const JOIN_URL = 'https://t.zsxq.com/xtf5L';
       <li><b>回星球置顶帖</b><span>一次下载 20 本 EPUB + PDF</span></li>
     </ol>
 
+    <div class="join-group">
+      <img class="join-group-qr" src="/brand/wechat-group-qr.png" alt="微信群二维码：巴芒段帕投资学习2群" width="120" height="120" loading="lazy" decoding="async" />
+      <div class="join-group-body">
+        <p class="join-group-title">先不付费？免费加微信群讨论</p>
+        <p class="join-group-sub">不想先付费也可以进群聊；群二维码 7 天内有效</p>
+      </div>
+    </div>
+
     <p class="join-note">
       电脑上请用手机扫码完成加入，不要在这个浏览器里直接登录。
       加入后用同一微信登录星球网页版，也能下载。
@@ -320,6 +328,47 @@ const JOIN_URL = 'https://t.zsxq.com/xtf5L';
   .join-steps span {
     display: block;
     color: var(--muted, var(--text-muted, #777777));
+  }
+
+  .join-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border: 1px solid var(--line, var(--border, #dddddd));
+    border-radius: 10px;
+    background: var(--accent-soft, var(--orange-soft, rgba(181, 70, 42, 0.08)));
+    text-align: left;
+  }
+
+  .join-group-qr {
+    display: block;
+    flex: 0 0 auto;
+    width: 120px;
+    height: 120px;
+    padding: 4px;
+    background: #fff;
+    border-radius: 6px;
+  }
+
+  .join-group-body {
+    min-width: 0;
+  }
+
+  .join-group-title {
+    margin: 0;
+    color: var(--ink, var(--text, var(--fg, #2c2c2c)));
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .join-group-sub {
+    margin: 4px 0 0;
+    color: var(--muted, var(--text-muted, #777777));
+    font-size: 12px;
+    line-height: 1.6;
   }
 
   .join-note {

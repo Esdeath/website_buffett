@@ -67,15 +67,25 @@ const metaFor = (map: Record<string, { char: string; desc: string }>, name: stri
         <span class="ac-arrow" aria-hidden="true">›</span>
       </a>
       <div class="wechat-card">
-        <a class="wechat-card-link" href="/book/?src=home" title="查看价投书房详情" data-entry="home-card">
-          <img class="wechat-qr" src="/brand/zsxq-qr.png" alt="知识星球二维码：滚雪球的小部落" width="128" height="128" loading="lazy" />
+        <div class="wechat-card-main">
+          <a class="wechat-qr-item" href="/book/?src=home" title="查看价投书房详情" data-entry="home-card">
+            <img class="wechat-qr" src="/brand/zsxq-qr.png" alt="知识星球二维码：滚雪球的小部落" width="128" height="128" loading="lazy" />
+            <span class="wechat-qr-tag">知识星球</span>
+          </a>
+          <div class="wechat-qr-item">
+            <img class="wechat-qr" src="/brand/wechat-group-qr.png" alt="微信群二维码：巴芒段帕投资学习2群" width="128" height="128" loading="lazy" />
+            <span class="wechat-qr-tag is-free">免费加群</span>
+          </div>
+          <a class="wechat-card-link" href="/book/?src=home" title="查看价投书房详情" data-entry="home-card">
           <span class="ac-text">
             <span class="ac-title">价投书房 · 知识星球</span>
             <span class="wechat-id">20 本电子书</span>
             <span class="ac-sub">2 万页原文；网站免费读，书可离线带走</span>
             <span class="wechat-card-more">¥199 / 年 · 查看详情 →</span>
           </span>
-        </a>
+          </a>
+        </div>
+        <p class="wechat-card-note">微信群免费 · 群二维码 7 天内有效</p>
         <a class="wechat-card-direct" href="https://t.zsxq.com/xtf5L" data-join-placement="home-direct">直接打开知识星球 ↗</a>
       </div>
     </header>
@@ -293,14 +303,20 @@ const metaFor = (map: Record<string, { char: string; desc: string }>, name: stri
   }
   .wechat-card { transition: border-color 0.15s ease, box-shadow 0.15s ease; }
   .wechat-card:hover { border-color: var(--accent); box-shadow: 0 10px 28px rgba(55, 47, 34, 0.12); }
-  .wechat-card-link { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: inherit; }
+  .wechat-card-main { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; }
+  .wechat-qr-item { display: flex; flex: 0 0 auto; flex-direction: column; align-items: center; gap: 0.3rem; text-decoration: none; color: inherit; }
+  .wechat-qr-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .wechat-qr-tag { color: var(--text-muted); font: 700 0.7rem/1.4 var(--sans); letter-spacing: 0.02em; }
+  .wechat-qr-tag.is-free { color: var(--accent); }
+  .wechat-card-note { margin: 0; color: var(--text-muted); font-size: 0.72rem; font-family: var(--sans); }
+  .wechat-card-link { display: flex; flex: 1 1 9rem; align-items: center; gap: 1rem; min-width: 0; text-decoration: none; color: inherit; }
   .wechat-card-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .wechat-card-direct {
     align-self: flex-end; margin-top: -2px; font-size: 0.82rem; font-weight: 700;
     color: var(--accent); text-decoration: none; border-bottom: 1px dashed var(--accent-underline);
   }
   .wechat-card-direct:hover { border-bottom-style: solid; }
-  .wechat-qr { flex: none; width: 128px; height: 128px; padding: 4px; background: #fff; border-radius: 6px; }
+  .wechat-qr { flex: 0 0 auto; width: 104px; height: 104px; padding: 4px; background: #fff; border-radius: 6px; }
   .wechat-card-more { margin-top: 0.45rem; color: var(--accent); font-size: 0.84rem; font-weight: 700; font-family: var(--sans); }
   .wechat-id { color: var(--accent); font-weight: 700; font-size: 1.1rem; font-family: var(--sans); margin-top: 0.1rem; user-select: all; }
 

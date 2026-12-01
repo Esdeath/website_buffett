@@ -1,5 +1,6 @@
 ---
 // 「扫码加入知识星球，获取更多资料」入口。四站共用同一个知识星球二维码。
+// 星球二维码旁边并排一个免费微信群二维码；微信群 7 天过期后直接替换 public 下的 wechat-group-qr.png（四站各一份）。
 // variant="float"：全站右下角悬浮，点开是二维码面板（本次访问可隐藏）。
 // variant="inline"：文章末尾的二维码卡片。
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
 const { variant = 'float' } = Astro.props;
 const groupName = '滚雪球的小部落';
 const qrSrc = '/brand/zsxq-qr.png';
+const groupQrSrc = '/brand/wechat-group-qr.png';
 ---
 
 {variant === 'float' ? (
@@ -33,39 +35,71 @@ const qrSrc = '/brand/zsxq-qr.png';
         <strong>价投书房 · 知识星球</strong>
         <button class="wx-close" type="button" data-wx-close aria-label="收起二维码">×</button>
       </div>
-      <a class="wx-qr-link" href="/book/?src=float" title="查看价投书房详情" data-entry="float-panel">
-        <img
-          class="wx-qr"
-          src={qrSrc}
-          alt="知识星球二维码：滚雪球的小部落"
-          width="148"
-          height="148"
-          loading="lazy"
-        />
-      </a>
+      <div class="wx-pair">
+        <a class="wx-pair-item" href="/book/?src=float" title="查看价投书房详情" data-entry="float-panel">
+          <img
+            class="wx-qr"
+            src={qrSrc}
+            alt="知识星球二维码：滚雪球的小部落"
+            width="148"
+            height="148"
+            loading="lazy"
+          />
+          <span class="wx-qr-tag">知识星球</span>
+        </a>
+        <div class="wx-pair-item">
+          <img
+            class="wx-qr"
+            src={groupQrSrc}
+            alt="微信群二维码：巴芒段帕投资学习2群"
+            width="148"
+            height="148"
+            loading="lazy"
+          />
+          <span class="wx-qr-tag is-free">免费加群</span>
+        </div>
+      </div>
       <p class="wx-id">{groupName}</p>
       <p class="wx-hint">网站免费读；书可离线、可检索、永久保存</p>
+      <p class="wx-hint wx-hint-free">微信群免费 · 群二维码 7 天内有效</p>
       <a class="wx-direct" href="https://t.zsxq.com/xtf5L" data-join-placement="float-direct">直接打开知识星球 ↗</a>
       <button class="wx-hide" type="button" data-wx-hide>本次访问不再提示</button>
     </div>
   </aside>
 ) : (
   <div class="wx-inline">
-    <a class="wx-inline-link" href="/book/?src=article" title="查看价投书房详情" aria-label="加入知识星球，查看价投书房详情" data-entry="article-inline">
-      <img
-        class="wx-qr"
-        src={qrSrc}
-        alt="知识星球二维码：滚雪球的小部落"
-        width="128"
-        height="128"
-        loading="lazy"
-      />
-      <div class="wx-inline-body">
+    <div class="wx-inline-main">
+      <div class="wx-pair">
+        <a class="wx-pair-item" href="/book/?src=article" title="查看价投书房详情" aria-label="加入知识星球，查看价投书房详情" data-entry="article-inline">
+          <img
+            class="wx-qr"
+            src={qrSrc}
+            alt="知识星球二维码：滚雪球的小部落"
+            width="128"
+            height="128"
+            loading="lazy"
+          />
+          <span class="wx-qr-tag">知识星球</span>
+        </a>
+        <div class="wx-pair-item">
+          <img
+            class="wx-qr"
+            src={groupQrSrc}
+            alt="微信群二维码：巴芒段帕投资学习2群"
+            width="128"
+            height="128"
+            loading="lazy"
+          />
+          <span class="wx-qr-tag is-free">免费加群</span>
+        </div>
+      </div>
+      <a class="wx-inline-body" href="/book/?src=article" title="查看价投书房详情" data-entry="article-inline">
         <p class="wx-inline-title">价投书房：20 本电子书，2 万页原文</p>
         <p class="wx-inline-sub">网站免费读；书可离线、可检索、永久保存</p>
         <p class="wx-inline-more">¥199/年 · 查看详情 →</p>
-      </div>
-    </a>
+      </a>
+    </div>
+    <p class="wx-inline-note">微信群免费 · 群二维码 7 天内有效</p>
     <a class="wx-inline-direct" href="https://t.zsxq.com/xtf5L" data-join-placement="article-inline-direct">直接打开知识星球 ↗</a>
   </div>
 )}
@@ -177,7 +211,10 @@ const qrSrc = '/brand/zsxq-qr.png';
     position: absolute;
     right: 0;
     bottom: calc(100% + 10px);
-    width: 236px;
+    width: min(300px, calc(100vw - 24px));
+    max-height: min(calc(100vh - 96px), 640px);
+    max-height: min(calc(100dvh - 96px), 640px);
+    overflow-y: auto;
     padding: 14px 16px 12px;
     border: 1px solid var(--border);
     border-radius: 10px;
@@ -228,9 +265,52 @@ const qrSrc = '/brand/zsxq-qr.png';
     border-radius: 4px;
   }
 
-  .wx-panel .wx-qr {
-    width: 148px;
-    height: 148px;
+  .wx-pair {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .wx-pair .wx-pair-item {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    line-height: 0;
+    text-decoration: none;
+    color: inherit;
+    border-radius: 6px;
+  }
+
+  .wx-pair .wx-pair-item:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .wx-pair .wx-qr {
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .wx-qr-tag {
+    line-height: 1.4;
+    color: var(--text-muted);
+    font: 600 11px/1.4 var(--sans);
+    letter-spacing: 0.02em;
+  }
+
+  .wx-qr-tag.is-free {
+    color: var(--accent);
+  }
+
+  .wx-hint-free {
+    color: var(--accent);
+    opacity: 0.85;
   }
 
   .wx-id {
@@ -248,7 +328,8 @@ const qrSrc = '/brand/zsxq-qr.png';
   }
 
   .wx-hide {
-    margin-top: 2px;
+    display: block;
+    margin: 4px auto 0;
     padding: 2px 4px;
     border: 0;
     background: transparent;
@@ -278,14 +359,27 @@ const qrSrc = '/brand/zsxq-qr.png';
     background: var(--panel);
   }
 
-  .wx-inline .wx-qr {
-    flex: none;
-    width: 128px;
-    height: 128px;
+  .wx-inline-main {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .wx-inline-main .wx-pair {
+    flex: 0 0 auto;
+    gap: 10px;
+  }
+
+  .wx-inline-main .wx-pair .wx-qr {
+    width: 116px;
+    height: 116px;
   }
 
   .wx-inline-body {
+    display: block;
     min-width: 0;
+    text-decoration: none;
+    color: inherit;
   }
 
   .wx-inline-title {
@@ -329,9 +423,23 @@ const qrSrc = '/brand/zsxq-qr.png';
       padding: 13px 14px;
     }
 
-    .wx-inline .wx-qr {
-      width: 84px;
-      height: 84px;
+    .wx-inline-main {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .wx-inline-main .wx-pair {
+      gap: 14px;
+    }
+
+    .wx-inline-main .wx-pair .wx-pair-item {
+      flex: 0 0 auto;
+    }
+
+    .wx-inline-main .wx-pair .wx-qr {
+      width: 96px;
+      height: 96px;
     }
 
     .wx-inline-title {
@@ -339,12 +447,12 @@ const qrSrc = '/brand/zsxq-qr.png';
     }
   }
 
-  .wx-qr-link { display: block; line-height: 0; flex: none; border-radius: 6px; }
-  .wx-qr-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .wx-inline-body:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .wx-inline-note { margin: 0; color: var(--text-muted); font: 400 11.5px/1.6 var(--sans); }
 
   .wx-inline { transition: border-color 0.15s ease, box-shadow 0.15s ease; }
   .wx-inline:hover { border-color: var(--accent); box-shadow: 0 8px 20px rgba(55, 47, 34, 0.1); }
-  .wx-inline-link { display: flex; align-items: center; gap: 18px; text-decoration: none; color: inherit; }
+
   .wx-inline-direct {
     align-self: flex-end; font-size: 12.5px; font-weight: 700; color: var(--accent);
     text-decoration: none; border-bottom: 1px dashed currentColor; opacity: 0.9;
@@ -354,6 +462,6 @@ const qrSrc = '/brand/zsxq-qr.png';
     margin-top: 2px; font-size: 12.5px; font-weight: 700; color: var(--accent);
     text-decoration: none; border-bottom: 1px dashed currentColor;
   }
-  .wx-inline-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
   .wx-inline-more { margin: 6px 0 0; color: var(--accent); font-size: 13px; font-weight: 600; }
 </style>

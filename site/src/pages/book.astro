@@ -310,8 +310,17 @@ const jsonLd = {
         <p class="fine">会员期内新增与改版免费同步 · 后续调价不影响已加入会员</p>
       </div>
       <div class="checkout">
-        <div class="qr-frame"><img class="qr" src="/brand/zsxq-qr.png" alt="知识星球「滚雪球的小部落」二维码" width="220" height="220" /></div>
-        <p class="qr-caption">微信扫一扫，按提示加入</p>
+        <div class="qr-pair">
+          <figure class="qr-item">
+            <div class="qr-frame"><img class="qr" src="/brand/zsxq-qr.png" alt="知识星球「滚雪球的小部落」二维码" width="220" height="220" /></div>
+            <figcaption class="qr-caption">知识星球 · ¥199/年</figcaption>
+          </figure>
+          <figure class="qr-item">
+            <div class="qr-frame"><img class="qr qr-group" src="/brand/wechat-group-qr.png" alt="微信群二维码：巴芒段帕投资学习2群" width="220" height="220" loading="lazy" /></div>
+            <figcaption class="qr-caption">免费加群</figcaption>
+          </figure>
+        </div>
+        <p class="qr-caption qr-caption-note">微信扫一扫；微信群免费，群二维码 7 天内有效</p>
         <ol class="join-steps">
           <li><b>扫码加入</b><span>微信扫码，同意登录并支付 ¥199</span></li>
           <li><b>看置顶帖</b><span>星球置顶帖里有全部 20 本的下载链接</span></li>
@@ -502,9 +511,14 @@ const jsonLd = {
   .total b { font-variant-numeric: tabular-nums; }
   .fine { margin: 10px 0 0; font-size: 12px; line-height: 1.75; color: var(--o-muted); }
   .checkout { padding: clamp(24px, 4vw, 36px); display: flex; flex-direction: column; align-items: center; }
+  .qr-pair { display: flex; align-items: flex-start; justify-content: center; gap: 14px; }
+  .qr-item { display: flex; flex-direction: column; align-items: center; margin: 0; }
   .qr-frame { padding: 12px; border: 1px solid var(--o-line); border-radius: 14px; background: #fff; }
   .qr { display: block; width: 190px; height: 190px; image-rendering: pixelated; }
+  .qr-pair .qr { width: 146px; height: 146px; }
+  .qr-pair .qr-group { image-rendering: auto; }
   .qr-caption { margin: 10px 0 0; color: var(--o-muted); font-size: 12px; letter-spacing: .04em; }
+  .qr-caption-note { margin: 14px 0 0; text-align: center; }
   .join-steps {
     display: grid; gap: 9px; width: 100%; max-width: 360px; margin: 20px 0 18px; padding: 0;
     list-style: none; counter-reset: joinstep; text-align: left;
