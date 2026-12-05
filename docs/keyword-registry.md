@@ -100,11 +100,28 @@
 | 美国运通 | american-express | 公司 | buffett/articles/companies/american-express.md | American Express, AmEx | 初稿完成 |
 | 比亚迪 | byd | 公司 | buffett/articles/companies/byd.md | BYD | 初稿完成 |
 | 五大商社 | wu-da-shang-she | 公司 | buffett/articles/companies/wu-da-shang-she.md | Japanese Trading Houses | 初稿完成 |
+| 富国银行 | wei-guo-yin-hang | 公司 | buffett/articles/companies/wei-guo-yin-hang.md | Wells Fargo, 富国 | 初稿完成 |
+| 美国银行 | mei-guo-yin-hang | 公司 | buffett/articles/companies/mei-guo-yin-hang.md | Bank of America, BofA, 美银 | 初稿完成 |
+| 高盛 | gao-sheng | 公司 | buffett/articles/companies/gao-sheng.md | Goldman Sachs, 高盛集团 | 初稿完成 |
+| 所罗门 | suo-luo-men | 公司 | buffett/articles/companies/suo-luo-men.md | Salomon, Salomon Brothers, 所罗门兄弟 | 初稿完成 |
+| 卡夫亨氏 | ka-fu-heng-shi | 公司 | buffett/articles/companies/ka-fu-heng-shi.md | Kraft Heinz, 卡夫, 亨氏 | 初稿完成 |
+| 吉列 | ji-lie | 公司 | buffett/articles/companies/ji-lie.md | Gillette, 吉列公司 | 初稿完成 |
+| 穆迪 | mu-di | 公司 | buffett/articles/companies/mu-di.md | Moody’s, 穆迪公司 | 初稿完成 |
+| 微软 | wei-ruan | 公司 | buffett/articles/companies/wei-ruan.md | Microsoft | 初稿完成 |
+| IBM | ibm | 公司 | buffett/articles/companies/ibm.md | International Business Machines, 国际商业机器 | 初稿完成 |
+| 沃尔玛 | wo-er-ma | 公司 | buffett/articles/companies/wo-er-ma.md | Walmart, Wal-Mart | 初稿完成 |
+| 好市多 | hao-shi-duo | 公司 | buffett/articles/companies/hao-shi-duo.md | Costco | 初稿完成 |
+| 房地美 | fang-di-mei | 公司 | buffett/articles/companies/fang-di-mei.md | Freddie Mac, 联邦住宅贷款抵押公司 | 初稿完成 |
 | 银行 | yin-hang | 行业 | buffett/articles/industries/yin-hang.md | Banking | 初稿完成 |
 | 报纸 | bao-zhi | 行业 | buffett/articles/industries/bao-zhi.md | Newspaper | 初稿完成 |
 | 公用事业 | gong-yong-shi-ye | 行业 | buffett/articles/industries/gong-yong-shi-ye.md | Utility | 初稿完成 |
 | 铁路 | tie-lu | 行业 | buffett/articles/industries/tie-lu.md | Railroad | 初稿完成 |
 | 能源 | neng-yuan | 行业 | buffett/articles/industries/neng-yuan.md | Energy | 初稿完成 |
+| 保险业 | bao-xian-ye | 行业 | buffett/articles/industries/bao-xian-ye.md | Insurance Industry, 保险行业 | 初稿完成 |
+| 消费品牌 | xiao-fei-pin-pai | 行业 | buffett/articles/industries/xiao-fei-pin-pai.md | Consumer Brands, 品牌消费 | 初稿完成 |
+| 科技 | ke-ji | 行业 | buffett/articles/industries/ke-ji.md | Technology, 科技行业 | 初稿完成 |
+| 航空 | hang-kong | 行业 | buffett/articles/industries/hang-kong.md | Airlines, 航空业 | 初稿完成 |
+| 零售 | ling-shou | 行业 | buffett/articles/industries/ling-shou.md | Retail, 零售业 | 初稿完成 |
 | 沃伦·巴菲特 | warren-buffett | 人物 | buffett/articles/people/warren-buffett.md | Warren Buffett | 未开始 |
 | 查理·芒格 | charlie-munger | 人物 | buffett/articles/people/charlie-munger.md | Charlie Munger | 初稿完成 |
 | 本杰明·格雷厄姆 | benjamin-graham | 人物 | buffett/articles/people/benjamin-graham.md | Benjamin Graham | 初稿完成 |

@@ -11,10 +11,19 @@ const { variant = 'float' } = Astro.props;
 const groupName = '滚雪球的小部落';
 const qrSrc = '/brand/zsxq-qr.png';
 const groupQrSrc = '/brand/wechat-group-qr.png';
+
+// 作者与平台主页入口。原先铺在首页英雄区，现在统一收进右下角浮层：
+// 首页只留「总纲 + 二维码卡 + 正文入口」，浮层负责「关注人」这一层。
+// 四站共用同一组平台链接，改链接时四个仓库一起改。
+const platforms = [
+  { label: '编者：寻长坡以滚雪球', url: 'https://xueqiu.com/u/lovelive', shown: 'xueqiu.com/u/lovelive', logo: '/brand/platforms/xueqiu.jpg' },
+  { label: '我的喜马拉雅主页', url: 'https://xima.tv/1_J5dYHm?_sonic=0', shown: 'xima.tv/1_J5dYHm', logo: '/brand/platforms/ximalaya.png' },
+  { label: '我的小红书主页', url: 'https://xhslink.cn/o/5NZbIQa3F4D', shown: 'xhslink.cn/o/5NZbIQa3F4D', logo: '/brand/platforms/xiaohongshu.png' },
+];
 ---
 
 {variant === 'float' ? (
-  <aside class="wx-float" data-wx-float aria-label="加入知识星球">
+  <aside class="wx-float" data-wx-float aria-label="关注平台主页与知识星球">
     <button
       class="wx-trigger"
       type="button"
@@ -26,16 +35,34 @@ const groupQrSrc = '/brand/wechat-group-qr.png';
         <path d="M9.4 4C5.3 4 2 6.8 2 10.2c0 1.9 1 3.6 2.7 4.8l-.7 2.1 2.4-1.2c.9.3 1.9.4 3 .4h.6a5.6 5.6 0 0 1-.2-1.5c0-3.2 3.1-5.8 6.9-5.8h.9C17 6.5 13.6 4 9.4 4Zm-2.5 3.2a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Zm5 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Z"></path>
         <path d="M22 14.8c0-2.8-2.7-5-6-5s-6 2.2-6 5 2.7 5 6 5c.7 0 1.4-.1 2-.3l2 1-.6-1.7c1.6-1 2.6-2.4 2.6-4Zm-7.9-1.6a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Zm3.8 0a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Z"></path>
       </svg>
-      <span class="wx-trigger-long">扫码加入知识星球</span>
-      <span class="wx-trigger-short">星球</span>
+      <span class="wx-trigger-long">关注与知识星球</span>
+      <span class="wx-trigger-short">关注</span>
     </button>
 
     <div class="wx-panel" id="wx-float-panel" data-wx-panel hidden>
       <div class="wx-panel-head">
-        <strong>价投书房 · 知识星球</strong>
-        <button class="wx-close" type="button" data-wx-close aria-label="收起二维码">×</button>
+        <strong>关注与知识星球</strong>
+        <button class="wx-close" type="button" data-wx-close aria-label="收起面板">×</button>
       </div>
-      <div class="wx-pair">
+      <ul class="wx-platforms">
+        {platforms.map((p) => (
+          <li>
+            <a class="wx-platform" href={p.url} target="_blank" rel="noopener noreferrer">
+              <img class="wx-platform-logo" src={p.logo} alt="" width="28" height="28" loading="lazy" />
+              <span class="wx-platform-body">
+                <span class="wx-platform-label">{p.label}</span>
+                <span class="wx-platform-url">{p.shown}</span>
+              </span>
+              <svg class="wx-platform-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="wx-group">
+        <p class="wx-group-label">扫码加入</p>
+        <div class="wx-pair">
         <a class="wx-pair-item" href="/book/?src=float" title="查看价投书房详情" data-entry="float-panel">
           <img
             class="wx-qr"
@@ -63,6 +90,7 @@ const groupQrSrc = '/brand/wechat-group-qr.png';
       <p class="wx-hint">网站免费读；书可离线、可检索、永久保存</p>
       <p class="wx-hint wx-hint-free">微信群免费 · 群二维码 7 天内有效</p>
       <a class="wx-direct" href="https://t.zsxq.com/xtf5L" data-join-placement="float-direct">直接打开知识星球 ↗</a>
+      </div>
       <button class="wx-hide" type="button" data-wx-hide>本次访问不再提示</button>
     </div>
   </aside>
@@ -235,6 +263,89 @@ const groupQrSrc = '/brand/wechat-group-qr.png';
     flex: 1;
     color: var(--text);
     font: 700 13px/1.5 var(--sans);
+  }
+
+  /* 平台主页列表：一行一个，左对齐；与下方二维码块用分隔线断开。 */
+  .wx-platforms {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .wx-platform {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    text-align: left;
+    text-decoration: none;
+    transition: border-color 0.2s var(--ease-out), background 0.2s var(--ease-out);
+  }
+
+  .wx-platform:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .wx-platform-logo {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    border-radius: 5px;
+  }
+
+  .wx-platform-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .wx-platform-label {
+    font: 600 13px/1.35 var(--sans);
+  }
+
+  .wx-platform-url {
+    overflow: hidden;
+    color: var(--text-muted);
+    font: 400 11px/1.3 var(--sans);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .wx-platform-arrow {
+    flex: none;
+    color: var(--text-muted);
+    transition: color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+  }
+
+  .wx-platform:hover .wx-platform-arrow {
+    color: var(--accent);
+    transform: translateX(2px);
+  }
+
+  .wx-group {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .wx-group-label {
+    margin: 0 0 8px;
+    color: var(--text-muted);
+    font: 600 12px/1.4 var(--sans);
+    letter-spacing: 0.1em;
   }
 
   .wx-close {

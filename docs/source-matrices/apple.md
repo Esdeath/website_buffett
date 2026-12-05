@@ -12,3 +12,7 @@
 | 巴菲特致股东信 | 2023 | 致股东信 | buffett/berkshire/gu-dong-xin/2023-ba-fei-te-zhi-gu-dong-xin.md | 苹果仓位大于可口可乐和美国运通，说明苹果已成为伯克希尔重要非控股持仓。 |
 | 巴菲特致股东信 | 2024 | 致股东信 | buffett/berkshire/gu-dong-xin/2024-ba-fei-te-zhi-gu-dong-xin.md | 伯克希尔持有苹果等规模庞大、利润丰厚且家喻户晓企业的小部分股权，许多公司在净有形权益上回报很高。 |
 | CNBC 财经论坛采访 | 2026 | 访谈文章 | buffett/interview/ba-fei-te-2026nian-zui-xin-cai-fang-cnbc-cai-jing-lun-tan.md | 巴菲特说自己不擅长追科技趋势，但承认手机极其有用、全球销售；这解释他看苹果时更重视用户效用而非技术预测。 |
+| 伯克希尔股东大会 | 2013 | 股东大会 | buffett/shareholders/2013nian-bo-ke-xi-er-gu-dong-da-hui.md | 芒格用伯灵顿北方公司（BNSF）对比苹果，说无论苹果的财务报表如何，他们永远不会对苹果有那么大的信心；巴菲特说对 IBM 护城河的信心不如可口可乐等，对 IBM 的信念程度也和 BNSF 不同。 |
+| 伯克希尔股东大会 | 2017 | 股东大会 | buffett/shareholders/2017nian-bo-ke-xi-er-gu-dong-da-hui.md | 巴菲特把苹果和 IBM 分开：客户群完全不同，不能用同一种方法分析；从护城河和消费者行为看，苹果更像消费品公司。他承认 IBM 判断失误，并提到已卖出约三分之一。 |
+| 伯克希尔股东大会 | 2018 | 股东大会 | buffett/shareholders/2018nian-bo-ke-xi-er-gu-dong-da-hui.md | 股东问盖茨在董事会为何从没买微软；巴菲特说伯克希尔买微软会是很大的错误，科技股收益起伏可能太大，不在他们的能力圈单子上。 |
+| 伯克希尔股东大会 | 2019 | 股东大会 | buffett/shareholders/2019nian-bo-ke-xi-er-gu-dong-da-hui.md | 芒格说家人都有苹果股票，所以绝对不会放弃，认为持有苹果股票是好事；这句话支撑苹果的持有黏性和长期信心。 |

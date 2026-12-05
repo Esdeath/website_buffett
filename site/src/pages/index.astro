@@ -59,13 +59,6 @@ const metaFor = (map: Record<string, { char: string; desc: string }>, name: stri
       <hr class="hero-rule" />
       <p class="hero-quote">{rules.map((r) => <span class="quote-line">{r}</span>)}</p>
 
-      <a class="author-card" href="https://xueqiu.com/u/lovelive" target="_blank" rel="noopener noreferrer">
-        <span class="ac-text">
-          <span class="ac-title">作者：寻长坡以滚雪球</span>
-          <span class="ac-sub">xueqiu.com/u/lovelive</span>
-        </span>
-        <span class="ac-arrow" aria-hidden="true">›</span>
-      </a>
       <div class="wechat-card">
         <div class="wechat-card-main">
           <a class="wechat-qr-item" href="/book/?src=home" title="查看价投书房详情" data-entry="home-card">
@@ -118,6 +111,17 @@ const metaFor = (map: Record<string, { char: string; desc: string }>, name: stri
           <BookOpen size={18} strokeWidth={1.8} aria-hidden="true" />
           开始阅读
         </a>
+      </div>
+    </section>
+
+    <section class="column-feature" aria-labelledby="column-feature-title">
+      <div>
+        <h2 id="column-feature-title">重点公司深读 · 行业与公司对照</h2>
+        <p>从 286 篇原文里提取巴菲特与芒格对公司的评价：20 家公司单篇深读，10 个行业横向对照。分档不是排名，每篇都能回到原文。</p>
+      </div>
+      <div class="column-feature-links">
+        <a href="/companies/">重点公司深读 · 20 家</a>
+        <a href="/industries/">行业与公司对照 · 10 个</a>
       </div>
     </section>
 
@@ -216,6 +220,19 @@ const metaFor = (map: Record<string, { char: string; desc: string }>, name: stri
   }
   .source-book-feature > a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
+  .column-feature {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem 2rem;
+    margin-top: 3rem; padding: 1.6rem 0 1.6rem 1.5rem; border-left: 4px solid var(--quote-rule);
+  }
+  .column-feature h2 { margin: 0; color: var(--text); font-size: 1.55rem; line-height: 1.5; }
+  .column-feature p { max-width: 40rem; margin: 0.6rem 0 0; color: var(--text-muted); font-size: 0.92rem; }
+  .column-feature-links { flex: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .column-feature-links a {
+    padding: 0.55rem 0.9rem; border: 1px solid var(--accent); border-radius: 4px;
+    font: 600 0.88rem/1.6 var(--sans); color: var(--accent); white-space: nowrap;
+  }
+  .column-feature-links a:hover { background: var(--accent-soft); text-decoration: none; }
+
   .book-feature {
     position: relative;
     min-height: 320px;
@@ -296,7 +313,7 @@ const metaFor = (map: Record<string, { char: string; desc: string }>, name: stri
   .ac-arrow { color: var(--text-muted); font-size: 1.4rem; line-height: 1; flex: none; }
   .wechat-card {
     display: flex; flex-direction: column; align-items: stretch; gap: 10px;
-    max-width: 460px; margin: 0.8rem auto 0;
+    max-width: 460px; margin: 1.8rem auto 0;
     background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
     padding: 0.8rem 1.2rem; text-align: left;
     box-shadow: 0 8px 24px rgba(55, 47, 34, 0.06);
