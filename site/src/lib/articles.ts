@@ -169,6 +169,16 @@ export async function getQandaChapters(): Promise<Article[]> {
     );
 }
 
+/**
+ * 旧「公司」「行业」分类已由「公司与行业问答录」承接：
+ * 侧栏与首页导航不再展示，分类页与其中的文章仍保留、可从搜索与站内链接直达。
+ */
+export const NAV_HIDDEN_CATEGORIES = new Set(['公司', '行业']);
+
+export async function getNavCategories(): Promise<{ name: string; slug: string; articles: Article[] }[]> {
+  return (await getCategories()).filter((category) => !NAV_HIDDEN_CATEGORIES.has(category.name));
+}
+
 export async function getCategories(): Promise<{ name: string; slug: string; articles: Article[] }[]> {
   const { articles } = await load();
   const order = Object.keys(CATEGORY_SLUG); // 展示顺序即 CATEGORY_SLUG 键序

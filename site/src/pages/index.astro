@@ -1,13 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getCategories } from '../lib/articles';
+import { getNavCategories } from '../lib/articles';
 import { getSourceGroups } from '../lib/sources';
 import { loadQaManifest } from '../lib/qa-book';
 import { getSourceBook } from '../lib/source-book';
 import { SITE, websiteLd } from '../lib/seo';
 import { BookOpen } from '@lucide/astro';
 
-const categories = await getCategories();
+const categories = await getNavCategories();
 const sourceGroups = await getSourceGroups();
 const sourceTotal = sourceGroups.reduce((n, g) => n + g.sources.length, 0);
 const qaManifest = loadQaManifest();

@@ -1,5 +1,5 @@
 ---
-import { getCategories, getQandaChapters } from '../lib/articles';
+import { getNavCategories, getQandaChapters } from '../lib/articles';
 import { chineseNumber } from '../lib/chinese-number';
 import { getSourceGroups } from '../lib/sources';
 import { getQaBook } from '../lib/qa-book';
@@ -7,7 +7,7 @@ import { getSourceBook } from '../lib/source-book';
 import ThemePicker from './ThemePicker.astro';
 import FontSizePicker from './FontSizePicker.astro';
 import SearchBox from './SearchBox.astro';
-const categories = await getCategories();
+const categories = await getNavCategories();
 const qandaChapters = await getQandaChapters();
 const qandaVolumes = [...new Set(qandaChapters.map((chapter) => chapter.volumeOrder ?? 0))]
   .filter((order) => order > 0)
