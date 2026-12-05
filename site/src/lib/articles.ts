@@ -15,7 +15,7 @@ export interface Article {
 
 // type → 兜底分类标签。覆盖全部 7 个 type,确保不在 registry 的文章也落到中文桶
 // (尤其 company:dexter-shoe 不在 registry,无此键会泄漏成英文 "company")。
-const TYPE_CATEGORY: Record<string, string> = {
+export const TYPE_CATEGORY: Record<string, string> = {
   'category-overview': '分类总论',
   'question': '问题',
   'timeline': '时间线',

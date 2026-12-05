@@ -130,7 +130,9 @@ blockquote { border-left: 3px solid var(--accent); margin: 1em 0; padding: 0.6em
 /* 移动顶栏与遮罩:默认隐藏,仅手机档(max-width:767px)显示。 */
 .topbar { display: none; align-items: center; gap: 0.75rem;
   position: sticky; top: 0; z-index: 30;
-  padding: 0.6rem 1rem; background: var(--panel); border-bottom: 1px solid var(--border); }
+  /* 高度与另外三站的移动端顶栏对齐（54px），四站并排时基线一致。 */
+  min-height: 54px; padding: 6px 1rem;
+  background: var(--panel); border-bottom: 1px solid var(--border); }
 .topbar-burger { background: none; border: 0; font-size: 1.4rem; line-height: 1;
   color: var(--text); cursor: pointer; padding: 0.2rem 0.4rem; }
 .topbar-title { font-weight: 700; color: var(--text); flex: 1; }

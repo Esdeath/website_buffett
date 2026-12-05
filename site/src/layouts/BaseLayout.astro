@@ -1,6 +1,7 @@
 ---
 import '../styles/ink.css';
 import '../styles/tokens.css';
+import '../styles/search.css';
 import Sidebar from '../components/Sidebar.astro';
 import Seo from '../components/Seo.astro';
 import ThemePicker from '../components/ThemePicker.astro';
@@ -72,7 +73,7 @@ const isBookPage = Astro.url.pathname.startsWith('/book');
     </script>
   </head>
   <body>
-    <header class="topbar">
+    <header class="topbar" data-pagefind-ignore>
       <button id="nav-toggle" class="topbar-burger" type="button"
               aria-label="打开目录" aria-controls="site-nav" aria-expanded="false">☰</button>
       <a class="topbar-title" href="/">巴菲特知识库</a>
@@ -82,12 +83,12 @@ const isBookPage = Astro.url.pathname.startsWith('/book');
     </header>
     <div id="nav-backdrop" class="nav-backdrop"></div>
     <div class:list={['layout', { 'no-aside': !hasAside }]}>
-      <aside id="site-nav" class="col-left"><Sidebar /></aside>
+      <aside id="site-nav" class="col-left" data-pagefind-ignore><Sidebar /></aside>
       <main class="reading">
         <slot />
         {ogType === 'article' && <WeChatCta variant="inline" />}
       </main>
-      {hasAside && <aside class="col-right"><slot name="aside" /></aside>}
+      {hasAside && <aside class="col-right" data-pagefind-ignore><slot name="aside" /></aside>}
     </div>
     {!isBookPage && <WeChatCta />}
     <JoinModal qrSrc="/brand/zsxq-qr.png" />

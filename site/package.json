@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/sync-images.mjs && astro dev",
-    "build": "node scripts/sync-images.mjs && tsx scripts/validate-content.mjs && npm run check:qa-book && npm run check:source-book && npm run check:decision-book && astro build && pagefind --site dist",
+    "build": "node scripts/sync-images.mjs && tsx scripts/validate-content.mjs && npm run check:qa-book && npm run check:source-book && npm run check:decision-book && astro build && pagefind --site dist --force-language zh-cn",
     "preview": "astro preview",
     "test": "vitest run",
     "sync:images": "node scripts/sync-images.mjs",
@@ -42,7 +42,7 @@
   "devDependencies": {
     "happy-dom": "^20.11.1",
     "js-yaml": "^4.1.1",
-    "pagefind": "^1.1.0",
+    "pagefind": "^1.6.0",
     "remark": "^15.0.1",
     "remark-gfm": "^4.0.1",
     "remark-html": "^16.0.1",

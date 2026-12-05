@@ -1,0 +1,53 @@
+---
+// 侧边栏搜索框 + 结果浮层（与 website_munger / website_duan 的搜索框同款）。
+//
+// 输入框常驻所有页面的侧边栏；浮层在第一次输入时才由 src/lib/searchUi.ts 挂上，
+// 并挪到 body 下（手机端目录是 transform 抽屉，fixed 浮层会被裁切）。
+// 检索索引来自构建末尾的 Pagefind，见 src/lib/searchClient.ts。
+const panelId = "site-search-panel";
+---
+
+<div class="search-box" data-sidebar-search>
+  <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8" />
+    <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+  </svg>
+  <input
+    class="search-input"
+    type="search"
+    placeholder="搜索关键词、文章..."
+    aria-label="搜索全站内容（标题、小节和全文）"
+    role="combobox"
+    aria-autocomplete="list"
+    aria-controls={panelId}
+    aria-expanded="false"
+    autocomplete="off"
+    spellcheck="false"
+    data-search-input
+  />
+  <button class="search-clear" type="button" aria-label="清空搜索" title="清空搜索" hidden data-search-clear>
+    <svg width="13" height="13" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path d="M4.5 4.5l9 9M13.5 4.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+    </svg>
+  </button>
+</div>
+
+<div class="search-panel" hidden data-search-panel>
+  <p class="search-panel-status" role="status" aria-live="polite">
+    <span data-search-status-text></span>
+    <button class="search-retry" type="button" hidden data-search-retry>重试</button>
+  </p>
+  <ul class="search-panel-list" id={panelId} role="listbox" aria-label="搜索结果" data-search-list hidden></ul>
+  <p class="search-panel-foot" hidden data-search-foot></p>
+</div>
+
+<script>
+  import { mountSidebarSearch } from "../lib/searchUi";
+
+  const root = document.querySelector<HTMLElement>("[data-sidebar-search]");
+  const panel = document.querySelector<HTMLElement>("[data-search-panel]");
+
+  if (root && panel) {
+    mountSidebarSearch({ root, panel });
+  }
+</script>

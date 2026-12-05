@@ -5,6 +5,7 @@ import { getQaBook } from '../lib/qa-book';
 import { getSourceBook } from '../lib/source-book';
 import ThemePicker from './ThemePicker.astro';
 import FontSizePicker from './FontSizePicker.astro';
+import SearchBox from './SearchBox.astro';
 const categories = await getCategories();
 const sourceGroups = await getSourceGroups();
 const qaBook = await getQaBook();
@@ -34,9 +35,7 @@ const currentSourceBook = here.startsWith('/books/buffett-yuanwen');
     <span class="book-offer-kicker">价投书房 · ¥199/年</span>
     <span class="book-offer-text">四套知识库 · 20 本电子书 →</span>
   </a>
-  <form action="/search" method="get" role="search">
-    <input type="search" name="q" placeholder="搜索关键词、文章…" style="width:100%;padding:0.4rem;" />
-  </form>
+  <SearchBox />
   <div class="nav-tools">
     <span class="nav-tools-label">显示</span>
     <div class="nav-tools-actions">
@@ -44,6 +43,26 @@ const currentSourceBook = here.startsWith('/books/buffett-yuanwen');
       <ThemePicker placement="bottom-end" />
     </div>
   </div>
+  <p class="menu-head">原文</p>
+  <ul class="cat-menu">
+    {sourceGroups.map((g) => (
+      <li>
+        <details data-cat={`src:${g.groupSlug}`} open={g.groupSlug === currentSrc}>
+          <summary>{g.name}<span class="count"> · {g.sources.length}</span></summary>
+          <div class="sub">
+            {g.sources.map((s) => (
+              <a
+                href={s.url}
+                title={s.title}
+                class={isCurrent(s.url) ? 'active' : undefined}
+                aria-current={isCurrent(s.url) ? 'page' : undefined}
+              >{s.title}</a>
+            ))}
+          </div>
+        </details>
+      </li>
+    ))}
+  </ul>
   <p class="menu-head">专题</p>
   <ul class="cat-menu">
     <li>
@@ -117,25 +136,22 @@ const currentSourceBook = here.startsWith('/books/buffett-yuanwen');
       </details>
     </li>
   </ul>
-  <p class="menu-head">原文</p>
-  <ul class="cat-menu">
-    {sourceGroups.map((g) => (
-      <li>
-        <details data-cat={`src:${g.groupSlug}`} open={g.groupSlug === currentSrc}>
-          <summary>{g.name}<span class="count"> · {g.sources.length}</span></summary>
-          <div class="sub">
-            {g.sources.map((s) => (
-              <a
-                href={s.url}
-                title={s.title}
-                class={isCurrent(s.url) ? 'active' : undefined}
-                aria-current={isCurrent(s.url) ? 'page' : undefined}
-              >{s.title}</a>
-            ))}
-          </div>
-        </details>
-      </li>
-    ))}
+  <p class="menu-head">栏目</p>
+  <ul class="cat-menu column-menu">
+    <li>
+      <a
+        class={here.startsWith('/companies') ? 'column-link active' : 'column-link'}
+        href="/companies/"
+        aria-current={here.startsWith('/companies') ? 'page' : undefined}
+      >重点公司深读<span class="count"> · 20 家</span></a>
+    </li>
+    <li>
+      <a
+        class={here.startsWith('/industries') ? 'column-link active' : 'column-link'}
+        href="/industries/"
+        aria-current={here.startsWith('/industries') ? 'page' : undefined}
+      >行业与公司对照<span class="count"> · 10 个</span></a>
+    </li>
   </ul>
   <p class="menu-head">解读</p>
   <ul class="cat-menu">
@@ -233,6 +249,14 @@ const currentSourceBook = here.startsWith('/books/buffett-yuanwen');
   .cat-menu details[open] > summary::before { transform: rotate(90deg); }
   .cat-menu summary:hover { text-decoration: underline; }
   .cat-menu .count { color: var(--text-muted); font-weight: 400; }
+  .column-menu { margin-top: 0.15rem; }
+  .column-menu .column-link {
+    display: block; padding: 0.3rem 0; color: var(--text); font-weight: 600;
+    border-left: 3px solid transparent; border-radius: 4px;
+  }
+  .column-menu .column-link:hover { color: var(--accent); text-decoration: none; background: var(--accent-soft); }
+  .column-menu .column-link.active { color: var(--accent); background: var(--accent-soft); border-left-color: var(--accent); padding-left: 0.4rem; }
+
   .sub { display: flex; flex-direction: column; padding: 0.15rem 0 0.4rem 0; }
   .book-part { display: flex; flex-direction: column; }
   .sub a {

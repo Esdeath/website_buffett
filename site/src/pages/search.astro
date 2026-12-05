@@ -1,16 +1,65 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+// 空状态给几个常见检索词，点一下直接搜
+const suggestions = ['护城河', '安全边际', '浮存金', '喜诗糖果', '可口可乐', '能力圈'];
+const resultsId = 'search-page-results';
 ---
-<BaseLayout title="搜索" description="在巴菲特知识库中检索问答录、关键词、原文与解读文章。" noindex={true}>
-  <section>
+
+<BaseLayout
+  title="搜索"
+  seoTitle="搜索｜巴菲特知识库"
+  description="按标题、小节和全文检索巴菲特知识库的原文、主题解读与专题书。"
+  noindex
+>
+  <section class="search-page" data-page-search data-pagefind-ignore>
     <h1>搜索</h1>
-    <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
-    <div id="search"></div>
-    <script>
-      window.addEventListener('DOMContentLoaded', () => {
-        new (window as any).PagefindUI({ element: '#search', showSubResults: true, translations: { placeholder: '搜索关键词、文章…' } });
-      });
-    </script>
-    <script src="/pagefind/pagefind-ui.js" is:inline></script>
+    <p class="search-page-lead">标题、小节和全文都能搜，覆盖全站原文、解读与专题书。</p>
+
+    <div class="search-page-box">
+      <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8" />
+        <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+      <input
+        class="search-page-input"
+        type="search"
+        placeholder="输入关键词，比如「护城河」「浮存金」"
+        aria-label="搜索全站内容（标题、小节和全文）"
+        aria-controls={resultsId}
+        autocomplete="off"
+        spellcheck="false"
+        data-page-search-input
+      />
+      <button class="search-page-clear" type="button" aria-label="清空搜索" title="清空搜索" hidden data-page-search-clear>
+        <svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M4.5 4.5l9 9M13.5 4.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <p class="search-page-status" role="status" aria-live="polite">
+      <span data-page-search-status></span>
+      <button class="search-retry" type="button" hidden data-page-search-retry>重试</button>
+    </p>
+
+    <div class="search-page-suggestions" data-page-search-suggestions>
+      {suggestions.map((keyword) => (
+        <button type="button" data-search-suggestion={keyword}>{keyword}</button>
+      ))}
+    </div>
+
+    <ol class="search-page-results" id={resultsId} data-page-search-results hidden></ol>
+
+    <button class="search-page-more" type="button" hidden data-page-search-more>显示更多结果</button>
   </section>
+
+  <script>
+    import { mountSearchPage } from '../lib/searchUi';
+
+    const root = document.querySelector<HTMLElement>('[data-page-search]');
+    if (root) {
+      mountSearchPage(root);
+    }
+  </script>
 </BaseLayout>

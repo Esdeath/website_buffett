@@ -55,10 +55,22 @@ Deploy: 阿里云 OSS + CDN（私有 bucket `buffett-site-cn`）。`npm run depl
 
 ### Generated build outputs
 
-- Pagefind search index (powers `/search`).
+- Pagefind search index (powers the sidebar search box and `/search`; built with `--force-language zh-cn`).
 - One 1200×630 OG image per page via `astro-og-canvas` at `/og/<key>.png` (key = page path; see `lib/seo.ts` `ogKey`). Requires the subset font in `src/assets/`.
 - `llms.txt` / `llms-full.txt` and a sitemap.
 - `site/public/images/` — flattened from `buffett/**/images/` by `sync-images.mjs`; **generated and gitignored — edit the originals under `buffett/`.**
+
+### Site search (Pagefind + custom dropdown)
+
+The sidebar search box and the `/search` page share the Pagefind index built at the end of
+`npm run build` (`pagefind --site dist --force-language zh-cn`). Pagefind must stay at 1.6+:
+1.5.x mis-segments Chinese queries (搜「护城河」只命中标题). `src/components/SearchBox.astro`
+renders the input; `src/lib/searchClient.ts` lazily imports `/pagefind/pagefind.js`, maps
+page/section hits into rows (title + 分类›小节 breadcrumb via `src/lib/searchLabels.ts`), and
+`src/lib/searchUi.ts` drives the dropdown and `/search` page (debounce, ↑↓/Enter/Esc, outside
+click). The index only exists in build output — `npm run dev` shows a "no index" hint, so use
+`npm run build && npm run preview` when working on search. Tests: `src/lib/searchClient.test.ts`,
+`src/lib/searchLabels.test.ts`.
 
 ### Tests
 
