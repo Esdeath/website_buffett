@@ -13,6 +13,3 @@
 | 伯克希尔股东大会 | 2011 | 股东大会 | buffett/shareholders/2011nian-bo-ke-xi-er-gu-dong-da-hui.md | 喜诗是低资本需求、能随通胀提价的理想资产；销售额从约 3000 万美元到超过 3 亿美元，只需很少有形资产。 |
 | 巴索商学院学生问答 | 2013 | 访谈文章 | buffett/interview/ba-fei-te-2013nian-dui-hua-ba-suo-shang-xue-yuan-xue-sheng.md | 巴菲特把喜诗护城河定义为消费者心智中的情人节礼物地位，并强调多年持续提价。 |
 | 伯克希尔股东大会 | 2014 | 股东大会 | buffett/shareholders/2014nian-bo-ke-xi-er-gu-dong-da-hui.md | 盒装巧克力行业基本无增长，喜诗异地复制困难，但它让巴菲特理解品牌的力量及其局限。 |
-| 伯克希尔股东大会 | 2000 | 股东大会 | buffett/shareholders/2000nian-bo-ke-xi-er-gu-dong-da-hui.md | 巴菲特用可口可乐覆盖全球 75% 人群、喜诗只覆盖加州作对照，并说可乐和吉列的产品能进入国际市场，糖果却很难。 |
-| 伯克希尔股东大会 | 2017 | 股东大会 | buffett/shareholders/2017nian-bo-ke-xi-er-gu-dong-da-hui.md | 芒格说通过收购喜诗他们学到很多，明白了品牌的力量；没有喜诗的成功经验，后来未必会买可口可乐。 |
-| 伯克希尔股东大会 | 2019 | 股东大会 | buffett/shareholders/2019nian-bo-ke-xi-er-gu-dong-da-hui.md | 巴菲特说卡夫亨氏仍然很赚钱，但卡夫部分买价过高、亨氏价格合理；食品生意需要的增量资本不多。 |

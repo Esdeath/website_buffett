@@ -10,7 +10,22 @@ import { CATEGORY_SLUG } from '../lib/articles';
 import { toExcerpt } from '../lib/excerpt';
 import { absoluteUrl, canonicalPath, ogKey, articleLd, breadcrumbLd } from '../lib/seo';
 import { buildFaqLd, extractFaq } from '../lib/faq';
-const { article, Content } = Astro.props;
+import { chineseNumber } from '../lib/chinese-number';
+interface ChapterHeading { depth: number; text: string; slug: string }
+interface ChapterNav {
+  volume: string;
+  volumeOrder: number;
+  chapterOrder: number;
+  headings: ChapterHeading[];
+  prev?: { title: string; url: string };
+  next?: { title: string; url: string };
+}
+const { article, Content, chapterNav } = Astro.props as {
+  article: any;
+  Content: any;
+  chapterNav?: ChapterNav;
+};
+const chapterHeadings = (chapterNav?.headings ?? []).filter((heading) => heading.depth === 2);
 
 // 解读/关键词文章 SEO:正文摘要作描述,Article + 面包屑(首页 → 分类 → 本篇)。
 const site = Astro.site ?? new URL('https://buffett.ayaseeri.com');
@@ -43,12 +58,42 @@ const jsonLd = [
   </nav>
   <article id="article-content" data-view-pane="read" data-pagefind-body>
     <h1>{article.title}</h1>
-    <p style="color:var(--text-muted)">{article.category}</p>
+    {chapterNav ? (
+      <p class="chapter-meta">第{chineseNumber(chapterNav.volumeOrder)}卷 {chapterNav.volume} · 第{chineseNumber(chapterNav.chapterOrder)}章</p>
+    ) : (
+      <p style="color:var(--text-muted)">{article.category}</p>
+    )}
+    {chapterHeadings.length > 0 && (
+      <nav class="chapter-toc" aria-label="本章目录">
+        <p class="chapter-toc-title">本章目录</p>
+        <ol>
+          {chapterHeadings.map((heading) => (
+            <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
+          ))}
+        </ol>
+      </nav>
+    )}
     {article.type === 'question' && article.slug === 'ru-he-tong-guo-cai-bao-pai-chu-gong-si' && <FinancialDecisionTree />}
     {/* 复制全文/选区复制都以这个容器为正文根，h1 与分类行留在外面。 */}
     <div id="article-share-body">
       <Content />
     </div>
+    {chapterNav && (chapterNav.prev || chapterNav.next) && (
+      <nav class="chapter-nav" aria-label="章节导航">
+        {chapterNav.prev ? (
+          <a class="chapter-nav-link" href={chapterNav.prev.url}>
+            <span>上一章</span>
+            <strong>{chapterNav.prev.title}</strong>
+          </a>
+        ) : <span />}
+        {chapterNav.next ? (
+          <a class="chapter-nav-link chapter-nav-next" href={chapterNav.next.url}>
+            <span>下一章</span>
+            <strong>{chapterNav.next.title}</strong>
+          </a>
+        ) : <span />}
+      </nav>
+    )}
   </article>
   <div data-view-pane="graph" hidden>
     <h2>{article.category} 局部关系</h2>
@@ -80,4 +125,33 @@ const jsonLd = [
     padding: 0.5rem 0.9rem; min-height: 2.5rem;
   }
   .view-btn:hover { background: var(--accent-soft); }
+  .chapter-meta {
+    margin: -0.2rem 0 1.2rem; color: var(--accent);
+    font: 700 0.82rem/1.6 var(--sans); letter-spacing: 0.08em;
+  }
+  .chapter-toc {
+    margin: 1.4rem 0 2rem; padding: 0.9rem 1.1rem;
+    border: 1px solid var(--border); border-radius: 6px; background: var(--surface);
+  }
+  .chapter-toc-title {
+    margin: 0 0 0.5rem; color: var(--text-muted);
+    font: 700 0.78rem/1.6 var(--sans); letter-spacing: 0.08em;
+  }
+  .chapter-toc ol { margin: 0; padding-left: 1.1rem; }
+  .chapter-toc li { margin: 0.25rem 0; font-size: 0.92rem; }
+  .chapter-toc a { color: var(--text); }
+  .chapter-toc a:hover { color: var(--accent); }
+  .chapter-nav {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    margin: 3rem 0 1rem; padding-top: 1.2rem; border-top: 1px solid var(--border);
+  }
+  .chapter-nav-link { display: flex; flex-direction: column; gap: 0.25rem; color: var(--text); }
+  .chapter-nav-link span { color: var(--text-muted); font-size: 0.78rem; }
+  .chapter-nav-link strong { font-size: 0.95rem; font-weight: 600; }
+  .chapter-nav-link:hover strong { color: var(--accent); }
+  .chapter-nav-next { text-align: right; }
+  @media (max-width: 640px) {
+    .chapter-nav { grid-template-columns: 1fr; }
+    .chapter-nav-next { text-align: left; }
+  }
 </style>

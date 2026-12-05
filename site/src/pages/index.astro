@@ -39,6 +39,7 @@ const CARD: Record<string, { char: string; desc: string }> = {
   '品格与心性': { char: '心', desc: '诚信、理性与改正错误' },
   '公司': { char: '司', desc: '伯克希尔如何理解一家公司' },
   '行业': { char: '业', desc: '银行、报纸、公用事业、铁路与能源' },
+  '公司与行业问答录': { char: '问', desc: '20 家公司与 10 个行业的原文问答' },
   '人物': { char: '人', desc: '导师、合伙人、经理人与接班人' },
   '保险、浮存金与风险': { char: '险', desc: '浮存金、承保纪律与巨灾风险' },
   '市场周期与风险控制': { char: '市', desc: '波动、泡沫与风险控制' },
@@ -111,17 +112,6 @@ const metaFor = (map: Record<string, { char: string; desc: string }>, name: stri
           <BookOpen size={18} strokeWidth={1.8} aria-hidden="true" />
           开始阅读
         </a>
-      </div>
-    </section>
-
-    <section class="column-feature" aria-labelledby="column-feature-title">
-      <div>
-        <h2 id="column-feature-title">重点公司深读 · 行业与公司对照</h2>
-        <p>从 286 篇原文里提取巴菲特与芒格对公司的评价：20 家公司单篇深读，10 个行业横向对照。分档不是排名，每篇都能回到原文。</p>
-      </div>
-      <div class="column-feature-links">
-        <a href="/companies/">重点公司深读 · 20 家</a>
-        <a href="/industries/">行业与公司对照 · 10 个</a>
       </div>
     </section>
 
@@ -219,19 +209,6 @@ const metaFor = (map: Record<string, { char: string; desc: string }>, name: stri
     font: 600 0.9rem/1.8 var(--sans);
   }
   .source-book-feature > a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-  .column-feature {
-    display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem 2rem;
-    margin-top: 3rem; padding: 1.6rem 0 1.6rem 1.5rem; border-left: 4px solid var(--quote-rule);
-  }
-  .column-feature h2 { margin: 0; color: var(--text); font-size: 1.55rem; line-height: 1.5; }
-  .column-feature p { max-width: 40rem; margin: 0.6rem 0 0; color: var(--text-muted); font-size: 0.92rem; }
-  .column-feature-links { flex: none; display: flex; flex-direction: column; gap: 0.5rem; }
-  .column-feature-links a {
-    padding: 0.55rem 0.9rem; border: 1px solid var(--accent); border-radius: 4px;
-    font: 600 0.88rem/1.6 var(--sans); color: var(--accent); white-space: nowrap;
-  }
-  .column-feature-links a:hover { background: var(--accent-soft); text-decoration: none; }
 
   .book-feature {
     position: relative;

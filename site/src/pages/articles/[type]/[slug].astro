@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { getArticles } from '../../../lib/articles';
+import { getArticles, getQandaChapters } from '../../../lib/articles';
 import ArticleLayout from '../../../layouts/ArticleLayout.astro';
 
 export async function getStaticPaths() {
@@ -10,11 +10,38 @@ export async function getStaticPaths() {
     .filter((a) => a.type !== 'keyword')
     .map((a) => {
       const entry = collection.find((c: any) => c.data.slug === a.slug && c.data.type === a.type);
-      return { params: { type: a.type, slug: a.slug }, props: { article: a, entry } };
+      // 问答录章节的 URL 段是 qanda，内容 type 仍是 qanda-chapter。
+      const routeType = a.type === 'qanda-chapter' ? 'qanda' : a.type;
+      return { params: { type: routeType, slug: a.slug }, props: { article: a, entry } };
     });
 }
 
 const { article, entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+
+let chapterNav:
+  | {
+      volume: string;
+      volumeOrder: number;
+      chapterOrder: number;
+      headings: typeof headings;
+      prev?: { title: string; url: string };
+      next?: { title: string; url: string };
+    }
+  | undefined;
+if (article.type === 'qanda-chapter') {
+  const chapters = await getQandaChapters();
+  const index = chapters.findIndex((chapter) => chapter.slug === article.slug);
+  const prev = index > 0 ? chapters[index - 1] : undefined;
+  const next = index >= 0 && index < chapters.length - 1 ? chapters[index + 1] : undefined;
+  chapterNav = {
+    volume: article.volume ?? '',
+    volumeOrder: article.volumeOrder ?? 1,
+    chapterOrder: article.chapterOrder ?? 1,
+    headings,
+    prev: prev ? { title: prev.title, url: prev.url } : undefined,
+    next: next ? { title: next.title, url: next.url } : undefined,
+  };
+}
 ---
-<ArticleLayout article={article} Content={Content} />
+<ArticleLayout article={article} Content={Content} chapterNav={chapterNav} />

@@ -11,6 +11,11 @@ export interface Article {
   keywords: string[];
   related: string[];
   sourceTypes: string[];
+  /** 问答录章节专用：卷名、卷序、章序、摘要。 */
+  volume?: string;
+  volumeOrder?: number;
+  chapterOrder?: number;
+  summary?: string;
 }
 
 // type → 兜底分类标签。覆盖全部 7 个 type,确保不在 registry 的文章也落到中文桶
@@ -23,6 +28,7 @@ export const TYPE_CATEGORY: Record<string, string> = {
   'person': '人物',
   'industry': '行业',
   'keyword': '核心哲学', // 兜底用;正常 121 篇 keyword 全部命中 registry(校验脚本强制)
+  'qanda-chapter': '公司与行业问答录',
 };
 
 interface RawEntry {
@@ -34,6 +40,10 @@ interface RawEntry {
     keywords?: string[];
     related?: string[];
     sourceTypes?: string[];
+    volume?: string;
+    volumeOrder?: number;
+    chapterOrder?: number;
+    summary?: string;
   };
   body: string;
 }
@@ -57,6 +67,10 @@ export function assembleArticle(raw: RawEntry, entries: KeywordEntry[]): Article
     keywords: raw.data.keywords ?? [],
     related: raw.data.related ?? [],
     sourceTypes: raw.data.sourceTypes ?? [],
+    volume: raw.data.volume,
+    volumeOrder: raw.data.volumeOrder,
+    chapterOrder: raw.data.chapterOrder,
+    summary: raw.data.summary,
   };
 }
 
@@ -133,6 +147,7 @@ export const CATEGORY_SLUG: Record<string, string> = {
   '品格与心性': 'pin-ge-yu-xin-xing',
   '公司': 'gong-si',
   '行业': 'hang-ye',
+  '公司与行业问答录': 'gong-si-yu-hang-ye-wen-da-lu',
   '人物': 'ren-wu',
   '保险、浮存金与风险': 'bao-xian-fu-cun-jin-yu-feng-xian',
   '市场周期与风险控制': 'shi-chang-zhou-qi-yu-feng-xian-kong-zhi',
@@ -141,6 +156,18 @@ export const CATEGORY_SLUG: Record<string, string> = {
   '问题': 'wen-ti',
   '时间线': 'shi-jian-xian',
 };
+
+/** 问答录章节：按卷、章排序；供 /qanda、侧栏与章节上下篇使用。 */
+export async function getQandaChapters(): Promise<Article[]> {
+  const { articles } = await load();
+  return articles
+    .filter((article) => article.type === 'qanda-chapter')
+    .sort(
+      (left, right) =>
+        (left.volumeOrder ?? 999) - (right.volumeOrder ?? 999) ||
+        (left.chapterOrder ?? 999) - (right.chapterOrder ?? 999),
+    );
+}
 
 export async function getCategories(): Promise<{ name: string; slug: string; articles: Article[] }[]> {
   const { articles } = await load();

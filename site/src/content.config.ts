@@ -11,6 +11,11 @@ const articles = defineCollection({
     keywords: z.array(z.string()).optional().default([]),
     related: z.array(z.string()).optional().default([]),
     sourceTypes: z.array(z.string()).optional().default([]),
+    // 问答录章节：卷/章编号与摘要（普通文章不填）。
+    volume: z.string().optional(),
+    volumeOrder: z.number().optional(),
+    chapterOrder: z.number().optional(),
+    summary: z.string().optional(),
     status: z.string().optional(),
   }),
 });

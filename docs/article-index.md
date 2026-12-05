@@ -63,7 +63,7 @@
 | 比亚迪：芒格、能力圈和跨国投资判断 | company | byd | 已核验 | buffett/articles/companies/byd.md | 比亚迪, 查理·芒格, 能力圈 | docs/source-matrices/byd.md | docs/quote-cards/byd.md |
 | 德克斯特鞋业：护城河消失的反面案例 | company | dexter-shoe | 已核验 | buffett/articles/companies/dexter-shoe.md | 护城河, 改正错误, 避免永久性损失 | docs/source-matrices/dexter-shoe.md | docs/quote-cards/dexter-shoe.md |
 | 银行业：巴菲特如何看杠杆、信任和风险 | industry | yin-hang | 已核验 | buffett/articles/industries/yin-hang.md | 银行, 杠杆, 风险偏好 | docs/source-matrices/yin-hang.md | docs/quote-cards/yin-hang.md |
-| 媒体与报纸：从报纸特许经营权到注意力生意 | industry | bao-zhi | 已核验 | buffett/articles/industries/bao-zhi.md | 报纸, 护城河, 品牌 | docs/source-matrices/bao-zhi.md | docs/quote-cards/bao-zhi.md |
+| 报纸行业：从特许经营权到竞争优势消失 | industry | bao-zhi | 已核验 | buffett/articles/industries/bao-zhi.md | 报纸, 护城河, 品牌 | docs/source-matrices/bao-zhi.md | docs/quote-cards/bao-zhi.md |
 | 公用事业：监管、资本开支和确定性回报 | industry | gong-yong-shi-ye | 已核验 | buffett/articles/industries/gong-yong-shi-ye.md | 公用事业, 资本配置, 伯克希尔能源 | docs/source-matrices/gong-yong-shi-ye.md | docs/quote-cards/gong-yong-shi-ye.md |
 | 铁路行业：重资产生意里的护城河和效率 | industry | tie-lu | 已核验 | buffett/articles/industries/tie-lu.md | 铁路, BNSF, 护城河 | docs/source-matrices/tie-lu.md | docs/quote-cards/tie-lu.md |
 | 能源行业：长期需求、监管和资本投入 | industry | neng-yuan | 已核验 | buffett/articles/industries/neng-yuan.md | 能源, 公用事业, 资本配置 | docs/source-matrices/neng-yuan.md | docs/quote-cards/neng-yuan.md |
@@ -186,20 +186,33 @@
 | 意外险：长尾、浮存金与估损难题 | keyword | yi-wai-xian | 已核验 | buffett/articles/keywords/yi-wai-xian.md | 意外险, 浮存金, 承保 | docs/source-matrices/yi-wai-xian.md | docs/quote-cards/yi-wai-xian.md |
 | 再保险：伯克希尔为什么是顶级再保险人 | keyword | zai-bao-xian | 已核验 | buffett/articles/keywords/zai-bao-xian.md | 再保险, 承保, 巨灾风险 | docs/source-matrices/zai-bao-xian.md | docs/quote-cards/zai-bao-xian.md |
 | 政府债务：数量不是关键，购买力才是 | keyword | zheng-fu-zhai-wu | 已核验 | buffett/articles/keywords/zheng-fu-zhai-wu.md | 政府债务, 赤字 | docs/source-matrices/zheng-fu-zhai-wu.md | docs/quote-cards/zheng-fu-zhai-wu.md |
-| 富国银行：巴菲特与芒格如何看一家好银行 | company | wei-guo-yin-hang | 初稿完成 | buffett/articles/companies/wei-guo-yin-hang.md | 富国银行, 银行, 杠杆, 风险偏好, 经理人 | docs/source-matrices/wei-guo-yin-hang.md | docs/quote-cards/wei-guo-yin-hang.md |
-| 美国银行：巴菲特为什么在危机中下重注 | company | mei-guo-yin-hang | 初稿完成 | buffett/articles/companies/mei-guo-yin-hang.md | 美国银行, 银行, 杠杆, 安全边际, 经理人 | docs/source-matrices/mei-guo-yin-hang.md | docs/quote-cards/mei-guo-yin-hang.md |
-| 高盛：巴菲特为什么在危机中投资一家投行 | company | gao-sheng | 初稿完成 | buffett/articles/companies/gao-sheng.md | 高盛, 银行, 杠杆, 声誉, 金融危机 | docs/source-matrices/gao-sheng.md | docs/quote-cards/gao-sheng.md |
-| 所罗门：巴菲特被迫接管的一次声誉危机 | company | suo-luo-men | 初稿完成 | buffett/articles/companies/suo-luo-men.md | 所罗门, 声誉, 诚信, 高盛, 投资银行 | docs/source-matrices/suo-luo-men.md | docs/quote-cards/suo-luo-men.md |
-| 卡夫亨氏：3G 的成本削减与品牌护城河的碰撞 | company | ka-fu-heng-shi | 初稿完成 | buffett/articles/companies/ka-fu-heng-shi.md | 卡夫亨氏, 3G资本, 品牌, 收购, 护城河 | docs/source-matrices/ka-fu-heng-shi.md | docs/quote-cards/ka-fu-heng-shi.md |
-| 吉列：巴菲特为什么把它当作消费品公司 | company | ji-lie | 初稿完成 | buffett/articles/companies/ji-lie.md | 吉列, 品牌, 护城河, 定价权, 消费者垄断 | docs/source-matrices/ji-lie.md | docs/quote-cards/ji-lie.md |
-| 穆迪：为什么说它的护城河是个「狠角色」 | company | mu-di | 初稿完成 | buffett/articles/companies/mu-di.md | 穆迪, 护城河, 评级机构, 定价权, 股票回购 | docs/source-matrices/mu-di.md | docs/quote-cards/mu-di.md |
-| 微软：巴菲特为什么始终没有买 | company | wei-ruan | 初稿完成 | buffett/articles/companies/wei-ruan.md | 微软, 能力圈, 科技, 苹果, 护城河 | docs/source-matrices/wei-ruan.md | docs/quote-cards/wei-ruan.md |
-| IBM：巴菲特买过，后来承认自己看错了 | company | ibm | 初稿完成 | buffett/articles/companies/ibm.md | IBM, 科技, 能力圈, 股票回购, 苹果 | docs/source-matrices/ibm.md | docs/quote-cards/ibm.md |
-| 沃尔玛：巴菲特买过，也承认买得太少 | company | wo-er-ma | 初稿完成 | buffett/articles/companies/wo-er-ma.md | 沃尔玛, 零售, 好市多, 机会成本, 能力圈 | docs/source-matrices/wo-er-ma.md | docs/quote-cards/wo-er-ma.md |
-| 好市多：芒格反复称赞，巴菲特为什么买少了 | company | hao-shi-duo | 初稿完成 | buffett/articles/companies/hao-shi-duo.md | 好市多, 零售, 会员制, 低毛利, 查理·芒格 | docs/source-matrices/hao-shi-duo.md | docs/quote-cards/hao-shi-duo.md |
-| 房地美：巴菲特为什么买过又卖掉 | company | fang-di-mei | 初稿完成 | buffett/articles/companies/fang-di-mei.md | 房地美, 政府支持企业, 每股收益, 衍生品, 杠杆 | docs/source-matrices/fang-di-mei.md | docs/quote-cards/fang-di-mei.md |
-| 保险业：浮存金、承保纪律与巨灾风险 | industry | bao-xian-ye | 初稿完成 | buffett/articles/industries/bao-xian-ye.md | 保险业, 浮存金, 承保纪律, GEICO | docs/source-matrices/bao-xian-ye.md | docs/quote-cards/bao-xian-ye.md |
-| 消费品牌：品牌什么时候是护城河 | industry | xiao-fei-pin-pai | 初稿完成 | buffett/articles/industries/xiao-fei-pin-pai.md | 消费品牌, 品牌, 定价权, 消费者垄断 | docs/source-matrices/xiao-fei-pin-pai.md | docs/quote-cards/xiao-fei-pin-pai.md |
-| 科技：能力圈与技术变化 | industry | ke-ji | 初稿完成 | buffett/articles/industries/ke-ji.md | 科技, 能力圈, 技术变化, 苹果 | docs/source-matrices/ke-ji.md | docs/quote-cards/ke-ji.md |
-| 航空：一次被现实打断的行业判断 | industry | hang-kong | 初稿完成 | buffett/articles/industries/hang-kong.md | 航空, 西南航空, 达美航空, 全美航空 | docs/source-matrices/hang-kong.md | docs/quote-cards/hang-kong.md |
-| 零售：成本优势、规模与经理人 | industry | ling-shou | 初稿完成 | buffett/articles/industries/ling-shou.md | 零售, 沃尔玛, 好市多, 内布拉斯加家具城, 低成本 | docs/source-matrices/ling-shou.md | docs/quote-cards/ling-shou.md |
+| 航空：一次被打断的行业判断 | qanda-chapter | qa-airlines | 初稿完成 | buffett/articles/qanda/qa-airlines.md | 航空业, 固定成本, 全美航空, 四大航空 | docs/source-matrices/qa-airlines.md | — |
+| 美国运通：信任、支付网络与危机 | qanda-chapter | qa-american-express | 初稿完成 | buffett/articles/qanda/qa-american-express.md | 美国运通, 旅行支票, 信用卡, 品牌, 护城河 | docs/source-matrices/qa-american-express.md | — |
+| 苹果：消费品黏性、生态与回购 | qanda-chapter | qa-apple | 初稿完成 | buffett/articles/qanda/qa-apple.md | 苹果, 消费品黏性, 生态, 股票回购 | docs/source-matrices/qa-apple.md | — |
+| 美国银行：危机中的优先股交易 | qanda-chapter | qa-bank-of-america | 初稿完成 | buffett/articles/qanda/qa-bank-of-america.md | 美国银行, 优先股, 认股权证, 莫伊尼汉 | docs/source-matrices/qa-bank-of-america.md | — |
+| 银行：杠杆、信任与四种活法 | qanda-chapter | qa-banking | 初稿完成 | buffett/articles/qanda/qa-banking.md | 银行, 杠杆, 富国银行, 美国银行 | docs/source-matrices/qa-banking.md | — |
+| 比亚迪：芒格主导的例外 | qanda-chapter | qa-byd | 初稿完成 | buffett/articles/qanda/qa-byd.md | 比亚迪, 芒格, 能力圈, 王传福 | docs/source-matrices/qa-byd.md | — |
+| 可口可乐：品牌、消费者心智与长期持有 | qanda-chapter | qa-coca-cola | 初稿完成 | buffett/articles/qanda/qa-coca-cola.md | 可口可乐, 品牌, 护城河, 消费者垄断 | docs/source-matrices/qa-coca-cola.md | — |
+| 消费品牌：品牌什么时候是护城河 | qanda-chapter | qa-consumer-brands | 初稿完成 | buffett/articles/qanda/qa-consumer-brands.md | 消费品牌, 品牌, 护城河, 定价权, 喜诗糖果, 吉列, 卡夫亨氏, 美国运通 | docs/source-matrices/qa-consumer-brands.md | — |
+| 好市多：芒格的推崇与买少了 | qanda-chapter | qa-costco | 初稿完成 | buffett/articles/qanda/qa-costco.md | 好市多, 芒格, 会员制, 零售 | docs/source-matrices/qa-costco.md | — |
+| 能源：监管资产与油价生意 | qanda-chapter | qa-energy | 初稿完成 | buffett/articles/qanda/qa-energy.md | 能源, 伯克希尔能源, 西方石油, 雪佛龙, 康菲石油 | docs/source-matrices/qa-energy.md | — |
+| 房地美：政府支持企业的风险 | qanda-chapter | qa-freddie-mac | 初稿完成 | buffett/articles/qanda/qa-freddie-mac.md | 房地美, 政府支持企业, 房利美, 会计舞弊 | docs/source-matrices/qa-freddie-mac.md | — |
+| GEICO：低成本直销与浮存金 | qanda-chapter | qa-geico | 初稿完成 | buffett/articles/qanda/qa-geico.md | GEICO, 盖可保险, 低成本直销, 浮存金, 汽车保险 | docs/source-matrices/qa-geico.md | — |
+| 吉列：刀片模式与全球分销 | qanda-chapter | qa-gillette | 初稿完成 | buffett/articles/qanda/qa-gillette.md | 吉列, 刀片, 品牌, 护城河 | docs/source-matrices/qa-gillette.md | — |
+| 高盛：投行文化与危机注资 | qanda-chapter | qa-goldman | 初稿完成 | buffett/articles/qanda/qa-goldman.md | 高盛, 投资银行, 优先股, 认股权证 | docs/source-matrices/qa-goldman.md | — |
+| IBM：买过又认错 | qanda-chapter | qa-ibm | 初稿完成 | buffett/articles/qanda/qa-ibm.md | IBM, 回购, 护城河, 苹果 | docs/source-matrices/qa-ibm.md | — |
+| 保险：浮存金、承保纪律与巨灾 | qanda-chapter | qa-insurance | 初稿完成 | buffett/articles/qanda/qa-insurance.md | 保险, 浮存金, 承保纪律, GEICO, 通用再保险, 阿吉特·贾恩 | docs/source-matrices/qa-insurance.md | — |
+| 五大商社：低估值与长期合作 | qanda-chapter | qa-japan-trading-houses | 初稿完成 | buffett/articles/qanda/qa-japan-trading-houses.md | 五大商社, 日本商社, 低估值, 长期持有 | docs/source-matrices/qa-japan-trading-houses.md | — |
+| 卡夫亨氏：3G 成本削减与品牌护城河 | qanda-chapter | qa-kraft-heinz | 初稿完成 | buffett/articles/qanda/qa-kraft-heinz.md | 卡夫亨氏, 3G 资本, 零基预算, 品牌护城河 | docs/source-matrices/qa-kraft-heinz.md | — |
+| 媒体与报纸：从特许经营权到注意力 | qanda-chapter | qa-media-newspapers | 初稿完成 | buffett/articles/qanda/qa-media-newspapers.md | 媒体, 报纸, 华盛顿邮报, 布法罗新闻, 大都会/ABC, 迪士尼, 特许经营权 | docs/source-matrices/qa-media-newspapers.md | — |
+| 微软：能力圈之外的科技股 | qanda-chapter | qa-microsoft | 初稿完成 | buffett/articles/qanda/qa-microsoft.md | 微软, 能力圈, 护城河, 科技股 | docs/source-matrices/qa-microsoft.md | — |
+| 穆迪：双寡头评级生意 | qanda-chapter | qa-moodys | 初稿完成 | buffett/articles/qanda/qa-moodys.md | 穆迪, 评级机构, 双寡头, 定价权 | docs/source-matrices/qa-moodys.md | — |
+| 铁路：重资产与路网护城河 | qanda-chapter | qa-railroads | 初稿完成 | buffett/articles/qanda/qa-railroads.md | 铁路, BNSF, 联合太平洋, 资本开支 | docs/source-matrices/qa-railroads.md | — |
+| 零售：成本优势、规模与经理人 | qanda-chapter | qa-retail | 初稿完成 | buffett/articles/qanda/qa-retail.md | 零售, 沃尔玛, 好市多, 内布拉斯加家具店, 波仙珠宝 | docs/source-matrices/qa-retail.md | — |
+| 所罗门：声誉危机与接管 | qanda-chapter | qa-salomon | 初稿完成 | buffett/articles/qanda/qa-salomon.md | 所罗门, 声誉, 投资银行, 薪酬, 旅行家集团 | docs/source-matrices/qa-salomon.md | — |
+| 喜诗糖果：品牌、定价权与低资本需求 | qanda-chapter | qa-sees-candies | 初稿完成 | buffett/articles/qanda/qa-sees-candies.md | 喜诗糖果, 品牌, 定价权, 低资本需求 | docs/source-matrices/qa-sees-candies.md | — |
+| 科技：能力圈与技术变化 | qanda-chapter | qa-technology | 初稿完成 | buffett/articles/qanda/qa-technology.md | 科技, 能力圈, 苹果, 台积电 | docs/source-matrices/qa-technology.md | — |
+| 公用事业：监管、资本开支与回报 | qanda-chapter | qa-utilities | 初稿完成 | buffett/articles/qanda/qa-utilities.md | 公用事业, 伯克希尔·哈撒韦能源, 中美能源, 太平洋电力 | docs/source-matrices/qa-utilities.md | — |
+| 沃尔玛：买得太少、太晚 | qanda-chapter | qa-walmart | 初稿完成 | buffett/articles/qanda/qa-walmart.md | 沃尔玛, 零售, 好市多, 机会成本 | docs/source-matrices/qa-walmart.md | — |
+| 华盛顿邮报：报纸特许经营权与管理者 | qanda-chapter | qa-washington-post | 初稿完成 | buffett/articles/qanda/qa-washington-post.md | 华盛顿邮报, 报纸, 凯瑟琳·格雷厄姆, 特许经营权, 股票回购 | docs/source-matrices/qa-washington-post.md | — |
+| 富国银行：好银行、激励与纠错 | qanda-chapter | qa-wells-fargo | 初稿完成 | buffett/articles/qanda/qa-wells-fargo.md | 富国银行, 银行, 杠杆, 激励 | docs/source-matrices/qa-wells-fargo.md | — |

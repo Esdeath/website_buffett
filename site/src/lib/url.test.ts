@@ -10,6 +10,7 @@ describe('typeFromPath', () => {
     expect(typeFromPath('buffett/articles/industries/yin-hang.md')).toBe('industry');
     expect(typeFromPath('buffett/articles/questions/wei-shen-me.md')).toBe('question');
     expect(typeFromPath('buffett/articles/timelines/1956-1969.md')).toBe('timeline');
+    expect(typeFromPath('buffett/articles/qanda/qa-apple.md')).toBe('qanda-chapter');
   });
 });
 
@@ -20,5 +21,6 @@ describe('pathToUrl', () => {
   it('routes non-keyword articles to /articles/[type]/[slug]', () => {
     expect(pathToUrl('buffett/articles/companies/geico.md')).toBe('/articles/company/geico');
     expect(pathToUrl('buffett/articles/people/charlie-munger.md')).toBe('/articles/person/charlie-munger');
+    expect(pathToUrl('buffett/articles/qanda/qa-apple.md')).toBe('/articles/qanda/qa-apple');
   });
 });

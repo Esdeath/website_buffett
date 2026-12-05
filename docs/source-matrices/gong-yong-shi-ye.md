@@ -12,7 +12,3 @@
 | 伯克希尔股东大会 | 2022 | 股东大会 | buffett/shareholders/2022nian-bo-ke-xi-er-gu-dong-da-hui.md | 伯克希尔能源的资本结构和债务使用要符合各州监管要求，监管者会在消费者成本和股东回报之间设定边界。 |
 | 巴菲特致股东信 | 2023 | 致股东信 | buffett/berkshire/gu-dong-xin/2023-ba-fei-te-zhi-gu-dong-xin.md | 少数州监管环境、森林火灾责任和固定回报契约破裂，使曾被视为稳定行业的公用事业利润和资产价值变得难以预测。 |
 | 巴菲特致股东信 | 2024 | 致股东信 | buffett/berkshire/gu-dong-xin/2024-ba-fei-te-zhi-gu-dong-xin.md | 伯克希尔将公用事业业务持股提高到 100%，但也承认铁路和公用事业仍有很多工作要做。 |
-| 伯克希尔股东大会 | 2018 | 股东大会 | buffett/shareholders/2018nian-bo-ke-xi-er-gu-dong-da-hui.md | 芒格评价公用事业与铁路的回报“虽然不是最好，但足够好”；巴菲特解释购买 BNSF 的资本部署理由。 |
-| 巴菲特致股东信 | 2007 | 致股东信 | buffett/berkshire/gu-dong-xin/2007-ba-fei-te-zhi-gu-dong-xin.md | BHE 主要资产列表：约克郡/北方电力 380 万用户、中美能源约 72 万、太平洋电力与洛基山电力约 170 万、管道输送全美约 8% 天然气。 |
-| 巴菲特致股东信 | 2009 | 致股东信 | buffett/berkshire/gu-dong-xin/2009-ba-fei-te-zhi-gu-dong-xin.md | BHE 资产结构与用户数（2009 年版），支撑公用事业资产的横向对照。 |
-| 巴菲特致股东信 | 2005 | 致股东信 | buffett/berkshire/gu-dong-xin/2005-ba-fei-te-zhi-gu-dong-xin.md | 中美能源收购太平洋电力：34 亿美元股本加 17 亿美元借款，西部六州约 170 万用户。 |

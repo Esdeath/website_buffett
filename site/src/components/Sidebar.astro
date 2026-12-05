@@ -1,5 +1,6 @@
 ---
-import { getCategories } from '../lib/articles';
+import { getCategories, getQandaChapters } from '../lib/articles';
+import { chineseNumber } from '../lib/chinese-number';
 import { getSourceGroups } from '../lib/sources';
 import { getQaBook } from '../lib/qa-book';
 import { getSourceBook } from '../lib/source-book';
@@ -7,6 +8,15 @@ import ThemePicker from './ThemePicker.astro';
 import FontSizePicker from './FontSizePicker.astro';
 import SearchBox from './SearchBox.astro';
 const categories = await getCategories();
+const qandaChapters = await getQandaChapters();
+const qandaVolumes = [...new Set(qandaChapters.map((chapter) => chapter.volumeOrder ?? 0))]
+  .filter((order) => order > 0)
+  .sort((left, right) => left - right)
+  .map((order) => ({
+    order,
+    title: qandaChapters.find((chapter) => (chapter.volumeOrder ?? 0) === order)?.volume ?? '',
+    chapters: qandaChapters.filter((chapter) => (chapter.volumeOrder ?? 0) === order),
+  }));
 const sourceGroups = await getSourceGroups();
 const qaBook = await getQaBook();
 const sourceBook = await getSourceBook();
@@ -136,23 +146,6 @@ const currentSourceBook = here.startsWith('/books/buffett-yuanwen');
       </details>
     </li>
   </ul>
-  <p class="menu-head">栏目</p>
-  <ul class="cat-menu column-menu">
-    <li>
-      <a
-        class={here.startsWith('/companies') ? 'column-link active' : 'column-link'}
-        href="/companies/"
-        aria-current={here.startsWith('/companies') ? 'page' : undefined}
-      >重点公司深读<span class="count"> · 20 家</span></a>
-    </li>
-    <li>
-      <a
-        class={here.startsWith('/industries') ? 'column-link active' : 'column-link'}
-        href="/industries/"
-        aria-current={here.startsWith('/industries') ? 'page' : undefined}
-      >行业与公司对照<span class="count"> · 10 个</span></a>
-    </li>
-  </ul>
   <p class="menu-head">解读</p>
   <ul class="cat-menu">
     {categories.map((c) => (
@@ -160,14 +153,35 @@ const currentSourceBook = here.startsWith('/books/buffett-yuanwen');
         <details data-cat={c.slug} open={c.slug === currentCat}>
           <summary>{c.name}<span class="count"> · {c.articles.length}</span></summary>
           <div class="sub">
-            {c.articles.map((a) => (
-              <a
-                href={a.url}
-                title={a.title}
-                class={isCurrent(a.url) ? 'active' : undefined}
-                aria-current={isCurrent(a.url) ? 'page' : undefined}
-              >{label(a.title)}</a>
-            ))}
+            {c.name === '公司与行业问答录' ? (
+              <>
+                <a class="book-part-link" href="/qanda/">两卷目录</a>
+                {qandaVolumes.map((volume) => (
+                  <div class="book-part">
+                    <a class="book-part-link" href={`/qanda/#volume-${volume.order}`}>
+                      第{chineseNumber(volume.order)}卷 · {volume.title}
+                    </a>
+                    {volume.chapters.map((chapter) => (
+                      <a
+                        href={chapter.url}
+                        title={chapter.title}
+                        class={isCurrent(chapter.url) ? 'active' : undefined}
+                        aria-current={isCurrent(chapter.url) ? 'page' : undefined}
+                      >{label(chapter.title)}</a>
+                    ))}
+                  </div>
+                ))}
+              </>
+            ) : (
+              c.articles.map((a) => (
+                <a
+                  href={a.url}
+                  title={a.title}
+                  class={isCurrent(a.url) ? 'active' : undefined}
+                  aria-current={isCurrent(a.url) ? 'page' : undefined}
+                >{label(a.title)}</a>
+              ))
+            )}
           </div>
         </details>
       </li>
@@ -249,14 +263,6 @@ const currentSourceBook = here.startsWith('/books/buffett-yuanwen');
   .cat-menu details[open] > summary::before { transform: rotate(90deg); }
   .cat-menu summary:hover { text-decoration: underline; }
   .cat-menu .count { color: var(--text-muted); font-weight: 400; }
-  .column-menu { margin-top: 0.15rem; }
-  .column-menu .column-link {
-    display: block; padding: 0.3rem 0; color: var(--text); font-weight: 600;
-    border-left: 3px solid transparent; border-radius: 4px;
-  }
-  .column-menu .column-link:hover { color: var(--accent); text-decoration: none; background: var(--accent-soft); }
-  .column-menu .column-link.active { color: var(--accent); background: var(--accent-soft); border-left-color: var(--accent); padding-left: 0.4rem; }
-
   .sub { display: flex; flex-direction: column; padding: 0.15rem 0 0.4rem 0; }
   .book-part { display: flex; flex-direction: column; }
   .sub a {

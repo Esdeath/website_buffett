@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getQandaChapters } from '../../lib/articles';
+import { absoluteUrl, collectionLd, breadcrumbLd } from '../../lib/seo';
+import Slugger from 'github-slugger';
+import { chineseNumber } from '../../lib/chinese-number';
+
+const chapters = await getQandaChapters();
+const slugger = new Slugger();
+
+const VOLUMES = [
+  { order: 1, title: '重点公司深读', desc: '一家公司一章：先看他们怎么评价，再看评价后来怎么变。' },
+  { order: 2, title: '行业与公司对照', desc: '同一行业多家公司放在一起：护城河、风险与原文依据。' },
+];
+
+const volumes = VOLUMES.map((volume) => ({
+  ...volume,
+  chapters: chapters
+    .filter((chapter) => (chapter.volumeOrder ?? 0) === volume.order)
+    .map((chapter) => ({
+      ...chapter,
+      sections: (chapter.body.match(/^##\s+(.+)$/gm) ?? []).map((line) => {
+        const text = line.replace(/^##\s+/, '').trim();
+        return { text, slug: slugger.slug(text) };
+      }),
+    })),
+})).filter((volume) => volume.chapters.length > 0);
+
+const chapterCount = chapters.length;
+const site = Astro.site ?? new URL('https://buffett.ayaseeri.com');
+const url = absoluteUrl(site, '/qanda/');
+const description = `按段永平《投资问答录》体例整理的巴菲特公司与行业问答：${chapterCount} 章，逐段保留原文、发言者与出处。`;
+const jsonLd = [
+  collectionLd({ url, name: '公司与行业问答录', description }),
+  breadcrumbLd([
+    { name: '首页', url: absoluteUrl(site, '/') },
+    { name: '公司与行业问答录', url },
+  ]),
+];
+---
+
+<BaseLayout title="公司与行业问答录" description={description} jsonLd={jsonLd}>
+  <article class="qanda-index" data-pagefind-body>
+    <header class="qanda-head">
+      <p class="qanda-kicker">专题 · 公司与行业</p>
+      <h1>公司与行业问答录</h1>
+      <p class="qanda-stats">2 卷 · {chapterCount} 章 · 20 家公司 · 10 个行业</p>
+      <p>
+        这个栏目按段永平《投资问答录》的方式编辑：不写编者长文，只把巴菲特与芒格关于同一家公司、
+        同一个行业的原文按小节排在一起；每一段保留发言者、年份和出处，读者自己读原文。
+      </p>
+      <p class="qanda-note">
+        芒格与巴菲特合并编排，引用处标注「查理·芒格」；所有段落逐字取自站内原文，
+        出处链接可回到完整的致股东信、股东大会或访谈。
+      </p>
+    </header>
+
+    {volumes.map((volume) => (
+      <section class="qanda-volume" aria-labelledby={`volume-${volume.order}`}>
+        <h2 id={`volume-${volume.order}`}>
+          第{chineseNumber(volume.order)}卷 · {volume.title}
+          <span class="qanda-volume-count">{volume.chapters.length} 章</span>
+        </h2>
+        <p class="qanda-volume-desc">{volume.desc}</p>
+        <ol class="qanda-chapters">
+          {volume.chapters.map((chapter) => (
+            <li>
+              <a class="qanda-chapter-link" href={chapter.url}>
+                <span class="qanda-chapter-title">第{chineseNumber(chapter.chapterOrder ?? 0)}章 {chapter.title}</span>
+                {chapter.summary && <span class="qanda-chapter-summary">{chapter.summary}</span>}
+              </a>
+              {chapter.sections.length > 0 && (
+                <ul class="qanda-sections">
+                  {chapter.sections.map((section) => (
+                    <li><a href={`${chapter.url}#${section.slug}`}>{section.text}</a></li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+
+    <footer class="qanda-foot">
+      <h2>编辑说明</h2>
+      <p>分卷与章节按“先公司、后行业”编排，不是巴菲特或芒格给出的排名。章节内的小节按主题组织，同一段原文只出现一次。</p>
+      <p>每一段引用都能在对应原文页找到完整上下文；发现问题可通过 <a href="/about/">关于本站</a> 指出。</p>
+    </footer>
+  </article>
+</BaseLayout>
+
+<style>
+  .qanda-index { max-width: 48rem; margin: 0 auto; padding: 2.5rem 0 4rem; }
+  .qanda-head { border-bottom: 1px solid var(--border); padding-bottom: 1.8rem; }
+  .qanda-kicker { margin: 0 0 0.6rem; color: var(--accent); font: 700 0.78rem/1.6 var(--sans); letter-spacing: 0.14em; }
+  .qanda-head h1 { margin: 0; font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.6rem); font-weight: 700; letter-spacing: 0.06em; line-height: 1.35; }
+  .qanda-stats { margin: 0.7rem 0 1.2rem; color: var(--text-muted); font: 0.85rem/1.8 var(--sans); }
+  .qanda-head p { line-height: 1.95; }
+  .qanda-head p:not(.qanda-kicker):not(.qanda-stats) { margin: 0.75rem 0; }
+  .qanda-note { color: var(--text-muted) !important; font-size: 0.9rem; }
+  .qanda-volume { margin-top: 2.8rem; }
+  .qanda-volume h2 { margin: 0 0 0.5rem; font-family: var(--serif); font-size: 1.5rem; font-weight: 700; letter-spacing: 0.04em; }
+  .qanda-volume-count { margin-left: 0.6rem; color: var(--text-muted); font: 400 0.82rem/1.6 var(--sans); }
+  .qanda-volume-desc { margin: 0 0 1.2rem; color: var(--text-muted); font-size: 0.92rem; }
+  .qanda-chapters { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); counter-reset: chapter; }
+  .qanda-chapters > li { border-bottom: 1px solid var(--border); padding: 0.9rem 0.2rem; }
+  .qanda-chapter-link { display: flex; flex-direction: column; gap: 0.25rem; color: var(--text); text-decoration: none; }
+  .qanda-chapter-link:hover .qanda-chapter-title { color: var(--accent); }
+  .qanda-chapter-title { font-size: 1rem; font-weight: 600; line-height: 1.7; }
+  .qanda-chapter-summary { color: var(--text-muted); font-size: 0.88rem; line-height: 1.7; }
+  .qanda-sections { list-style: none; margin: 0.55rem 0 0; padding: 0 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; }
+  .qanda-sections a { color: var(--text-muted); font-size: 0.82rem; }
+  .qanda-sections a:hover { color: var(--accent); }
+  .qanda-sections li::before { content: "· "; color: var(--border); }
+  .qanda-foot { margin-top: 3.2rem; padding-top: 1.6rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.88rem; }
+  .qanda-foot h2 { font: 700 0.95rem/1.8 var(--sans); color: var(--text); margin: 0 0 0.6rem; }
+  .qanda-foot p { margin: 0.5rem 0; }
+  @media (max-width: 640px) {
+    .qanda-sections { padding-left: 0; }
+  }
+</style>

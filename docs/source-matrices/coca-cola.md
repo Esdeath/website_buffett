@@ -11,6 +11,3 @@
 | 巴菲特致股东信 | 2013 | 致股东信 | buffett/berkshire/gu-dong-xin/2013-ba-fei-te-zhi-gu-dong-xin.md | 可口可乐回购提高伯克希尔持股比例，留存利润和回购让伯克希尔未来收益份额增长。 |
 | 巴菲特致股东信 | 2023 | 致股东信 | buffett/berkshire/gu-dong-xin/2023-ba-fei-te-zhi-gu-dong-xin.md | 可口可乐和美国运通展示长期持有优秀企业的价值，产品走向世界，利润和分红回报长期不作为。 |
 | 巴菲特对话六所商学院学生 | 2009 | 访谈文章 | buffett/interview/ba-fei-te-2009nian-dui-hua-liu-suo-shang-xue-yuan-xue-sheng.md | 喜诗糖果让巴菲特理解品牌价值，并推动他在 1988 年买入可口可乐。 |
-| 伯克希尔股东大会 | 1997 | 股东大会 | buffett/shareholders/1997nian-bo-ke-xi-er-gu-dong-da-hui.md | 芒格把可口可乐称为商业史上最有意思的案例之一；巴菲特强调消费者心智与十年后的品牌位置。 |
-| 伯克希尔股东大会 | 1998 | 股东大会 | buffett/shareholders/1998nian-bo-ke-xi-er-gu-dong-da-hui.md | 芒格预计可口可乐长期增长好于百事可乐；巴菲特讲单位售价与市场份额两个变量。 |
-| 伯克希尔股东大会 | 2000 | 股东大会 | buffett/shareholders/2000nian-bo-ke-xi-er-gu-dong-da-hui.md | 芒格把可口可乐与吉列并列为难以摧毁的强生意，对比美国运通。 |

@@ -3,8 +3,8 @@ import { fileURLToPath } from 'node:url';
 import { parseRegistry, buildLookup } from '../src/lib/registry.ts';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const VALID_TYPES = new Set(['category-overview', 'keyword', 'company', 'industry', 'person', 'question', 'timeline']);
-const DIRS = ['category-overviews', 'keywords', 'companies', 'industries', 'people', 'questions', 'timelines'];
+const VALID_TYPES = new Set(['category-overview', 'keyword', 'company', 'industry', 'person', 'question', 'timeline', 'qanda-chapter']);
+const DIRS = ['category-overviews', 'keywords', 'companies', 'industries', 'people', 'questions', 'timelines', 'qanda'];
 // 原文素材目录 + 合法 category(与 src/lib/sources.ts 的 SOURCE_GROUP_SLUG 对齐)。
 const SOURCE_DIRS = ['berkshire', 'interview', 'shareholders'];
 const VALID_SOURCE_CATEGORIES = new Set(['访谈与文章', '致股东信', '致合伙人信', '股东大会']);
@@ -64,7 +64,10 @@ for (const dir of DIRS) {
     }
     // 来源矩阵 + 原话卡片存在
     if (!existsSync(`${root}docs/source-matrices/${slug}.md`)) warnings.push(`${path}: 缺来源矩阵`);
-    if (!existsSync(`${root}docs/quote-cards/${slug}.md`)) warnings.push(`${path}: 缺原话卡片`);
+    // 问答录章节的每段引用由 check-qanda.mjs 直接回原文逐字核对，不再另做原话卡片。
+    if (fm.type !== 'qanda-chapter' && !existsSync(`${root}docs/quote-cards/${slug}.md`)) {
+      warnings.push(`${path}: 缺原话卡片`);
+    }
   }
 }
 

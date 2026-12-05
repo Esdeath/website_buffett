@@ -7,6 +7,7 @@ const DIR_TO_TYPE: Record<string, string> = {
   'questions': 'question',
   'timelines': 'timeline',
   'category-overviews': 'category-overview',
+  'qanda': 'qanda-chapter',
 };
 
 /** 从词条路径取目录,映射为 type。 */
@@ -27,5 +28,7 @@ export function slugFromPath(path: string): string {
 export function pathToUrl(path: string): string {
   const type = typeFromPath(path);
   const slug = slugFromPath(path);
+  // 问答录章节统一收在 /articles/qanda/ 下，避免 /articles/qanda-chapter/ 这种长路径。
+  if (type === 'qanda-chapter') return `/articles/qanda/${slug}`;
   return type === 'keyword' ? `/keywords/${slug}` : `/articles/${type}/${slug}`;
 }
